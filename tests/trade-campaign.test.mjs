@@ -478,6 +478,64 @@ test("keeps a later BTC swing separate from a closed daytrade without inventing 
   );
 });
 
+test("keeps snapshot receipt time, initial notional, market value, and margin separate", () => {
+  const result = reconcilePositionSnapshots({
+    evaluatedAt: "2026-11-05T00:15:00+09:00",
+    freshnessLimitMs: 6 * 60 * 60 * 1000,
+    snapshots: [
+      {
+        snapshotId: "pump-screen-20261104",
+        instrument: "PUMP",
+        observedAt: "2026-11-04T20:30:00+09:00",
+        receivedAt: "2026-11-04T20:31:00+09:00",
+        sourceType: "user_screen",
+        campaignId: "pump-swing-20261104",
+        timeHorizon: "swing",
+        quantity: null,
+        positionSide: "LONG",
+        avgEntry: 0.004138,
+        initialNotionalUsd: 25_000,
+        marketValueUsd: 26_758,
+        marginUsd: 2_673.99,
+        leverage: 10,
+        marginMode: "CROSS",
+      },
+      {
+        snapshotId: "near-screen-20261105",
+        instrument: "NEAR",
+        observedAt: "2026-11-05T00:12:00+09:00",
+        receivedAt: "2026-11-05T00:13:00+09:00",
+        sourceType: "user_screen",
+        campaignId: "near-swing-20261105",
+        timeHorizon: "swing",
+        quantity: null,
+        positionSide: "LONG",
+        avgEntry: 3.998,
+        marketValueUsd: 106_010,
+        marginUsd: 10_596.78,
+        leverage: 10,
+        marginMode: "CROSS",
+      },
+    ],
+  });
+
+  const near = result.instruments.find(
+    (item) => item.instrument === "NEAR"
+  ).currentPosition;
+  const pump = result.instruments.find(
+    (item) => item.instrument === "PUMP"
+  ).currentPosition;
+
+  assert.equal(pump.receivedAt, Date.parse("2026-11-04T20:31:00+09:00"));
+  assert.equal(pump.initialNotionalUsd, 25_000);
+  assert.equal(pump.marketValueUsd, 26_758);
+  assert.equal(pump.marginUsd, 2_673.99);
+  assert.equal(pump.marginMode, "CROSS");
+  assert.equal(near.initialNotionalUsd, null);
+  assert.equal(near.marketValueUsd, 106_010);
+  assert.equal(near.marginUsd, 10_596.78);
+});
+
 test("library handler is POST-only and the existing decision endpoint exposes an opt-in mode", async () => {
   const makeRes = () => ({
     statusCode: null,
