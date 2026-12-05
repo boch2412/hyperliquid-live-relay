@@ -1,3 +1,11 @@
+import {
+  TIMEFRAMES,
+  candleRequest,
+  analyzeTimeframe,
+  unknownTimeframe,
+  buildEmaAnalysis,
+} from "../lib/ema-analysis.js";
+
 const HL_INFO = "https://api.hyperliquid.xyz/info";
 const FRESH_MS = 10_000;
 
@@ -25,6 +33,9 @@ let apiDrainTimer = null;
 const apiQueue = [];
 const marketMetadataCache = new Map();
 const marketMetadataInFlight = new Map();
+const confirmedCandleCache = new Map();
+const confirmedCandleInFlight = new Map();
+const MAX_CONFIRMED_CACHE_ENTRIES = 256;
 
 function sleep(ms) {
   return new Promise(
@@ -632,6 +643,69 @@ async function candleWindows(
   };
 }
 
+// Keep the legacy rolling 1m momentum windows separate from native closed bars.
+// Every upstream attempt still passes through postInfo's existing 2/200ms queue.
+async function confirmedCandleFrame(coin, interval, asOf) {
+  const context = { coin, interval, asOf };
+  const req = candleRequest(coin, interval, asOf);
+  const key = JSON.stringify([coin, interval]);
+  const inFlightKey = JSON.stringify([coin, interval, req.endTime]);
+  const now = Date.now();
+
+  for (const [cacheKey, entry] of confirmedCandleCache) {
+    if (now >= entry.expiresAt) confirmedCandleCache.delete(cacheKey);
+  }
+
+  const cached = confirmedCandleCache.get(key);
+  if (cached?.endTime === req.endTime && now < cached.expiresAt) {
+    return analyzeTimeframe(cached.candles, context);
+  }
+
+  try {
+    let pending = confirmedCandleInFlight.get(inFlightKey);
+    if (!pending) {
+      pending = postInfo({ type: "candleSnapshot", req })
+        .then(({ data }) => {
+          // Do not cache missing/malformed evidence or regress to an older boundary
+          // if requests straddling a candle close finish out of order.
+          if (analyzeTimeframe(data, context).status === "READY") {
+            const previous = confirmedCandleCache.get(key);
+            if (!previous || previous.endTime <= req.endTime) {
+              confirmedCandleCache.delete(key);
+              confirmedCandleCache.set(key, {
+                candles: data,
+                endTime: req.endTime,
+                expiresAt: Date.now() + MARKET_CACHE_TTL_MS,
+              });
+              while (confirmedCandleCache.size > MAX_CONFIRMED_CACHE_ENTRIES) {
+                confirmedCandleCache.delete(confirmedCandleCache.keys().next().value);
+              }
+            }
+          }
+          return data;
+        })
+        .finally(() => confirmedCandleInFlight.delete(inFlightKey));
+      confirmedCandleInFlight.set(inFlightKey, pending);
+    }
+    return analyzeTimeframe(await pending, context);
+  } catch (error) {
+    return {
+      ...unknownTimeframe(context, "request_failed"),
+      error: String(error).slice(0, 200),
+    };
+  }
+}
+
+async function confirmedTimeframeFrames(coin, asOf) {
+  const entries = await Promise.all(
+    Object.keys(TIMEFRAMES).map(async (interval) => [
+      interval,
+      await confirmedCandleFrame(coin, interval, asOf),
+    ])
+  );
+  return Object.fromEntries(entries);
+}
+
 export default async function handler(
   req,
   res
@@ -683,6 +757,7 @@ coin = String(
     const [
       { data: book },
       momentum,
+      timeframeFrames,
     ] = await Promise.all([
       postInfo({
         type: "l2Book",
@@ -693,6 +768,7 @@ coin = String(
         market.bookCoin,
         receivedAt
       ),
+      confirmedTimeframeFrames(market.bookCoin, receivedAt),
     ]);
 
     const pb = parseBook(book);
@@ -736,6 +812,12 @@ coin = String(
 
     const live =
       saneBook && fresh;
+
+    // EMA collection can take longer than the legacy book request. Only quote
+    // the live-price distance when that book is still fresh at response time.
+    const analysisCompletedAt = Date.now();
+    const referenceFresh = live && bookTime <= analysisCompletedAt &&
+      analysisCompletedAt - bookTime <= FRESH_MS;
 
     return res
       .status(200)
@@ -832,6 +914,13 @@ coin = String(
         },
 
         momentum,
+
+        technicalAnalysis: buildEmaAnalysis(timeframeFrames, {
+          coin: market.bookCoin,
+          asOf: receivedAt,
+          referencePrice: referenceFresh ? mid : null,
+          referenceTime: referenceFresh ? bookTime : null,
+        }),
 
         timing: {
           bookTime,

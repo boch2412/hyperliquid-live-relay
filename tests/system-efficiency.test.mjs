@@ -42,6 +42,32 @@ function response(data, status = 200) {
   );
 }
 
+function nativeCandleFixture(req) {
+  const duration = {
+    "4h": 4 * 60 * 60_000,
+    "1h": 60 * 60_000,
+    "15m": 15 * 60_000,
+    "5m": 5 * 60_000,
+  }[req.interval];
+  assert.ok(duration, `unexpected candle interval ${req.interval}`);
+  assert.equal(req.startTime % duration, 0);
+  assert.equal(req.endTime - req.startTime + 1, 250 * duration);
+  return Array.from({ length: 250 }, (_, index) => {
+    const t = req.startTime + index * duration;
+    return {
+      s: req.coin,
+      i: req.interval,
+      t,
+      T: t + duration - 1,
+      o: "100",
+      c: "100",
+      h: "100",
+      l: "100",
+      v: "1",
+    };
+  });
+}
+
 function makeRes() {
   return {
     statusCode: 200,
@@ -1932,10 +1958,11 @@ async function verifySignalRateLimitRecovery() {
   assert.ok(signalLog.durationMs >= 0);
 }
 
-async function verifySignalSingleCandleSnapshot() {
+async function verifySignalCandleWindowsAndNativeSnapshots() {
   process.env.SIGNAL_RETRY_BASE_MS = "1";
 
   let candleCalls = 0;
+  const intervals = [];
 
   globalThis.fetch = async (url, options = {}) => {
     assert.equal(
@@ -1975,6 +2002,10 @@ async function verifySignalSingleCandleSnapshot() {
 
     if (payload.type === "candleSnapshot") {
       candleCalls += 1;
+      intervals.push(payload.req.interval);
+      if (payload.req.interval !== "1m") {
+        return response(nativeCandleFixture(payload.req));
+      }
       const endTime = payload.req.endTime;
 
       assert.equal(payload.req.interval, "1m");
@@ -2032,7 +2063,9 @@ async function verifySignalSingleCandleSnapshot() {
 
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.ok, true);
-  assert.equal(candleCalls, 1);
+  assert.equal(candleCalls, 5);
+  assert.deepEqual(intervals.sort(), ["15m", "1h", "1m", "4h", "5m"]);
+  assert.equal(res.body.technicalAnalysis.confirmedTimeframes, true);
   assert.equal(res.body.momentum.m5.count, 1);
   assert.equal(res.body.momentum.m15.count, 2);
   assert.equal(res.body.momentum.m60.count, 3);
@@ -2044,6 +2077,19 @@ async function verifySignalSingleCandleSnapshot() {
 }
 
 async function verifySignalMarketMetadataCache() {
+  // Keep this cache test away from a real candle rollover; rollover behavior
+  // is exercised explicitly in ema-integration.test.mjs.
+  const previousNow = Date.now;
+  const fixedNow = Math.floor(previousNow() / 14_400_000) * 14_400_000 + 120_000;
+  Date.now = () => fixedNow;
+  try {
+    await verifySignalMarketMetadataCacheForWindow();
+  } finally {
+    Date.now = previousNow;
+  }
+}
+
+async function verifySignalMarketMetadataCacheForWindow() {
   const calls = {
     nativeMeta: 0,
     perpDexs: 0,
@@ -2118,6 +2164,9 @@ async function verifySignalMarketMetadataCache() {
 
     if (payload.type === "candleSnapshot") {
       calls.candleSnapshot += 1;
+      if (payload.req.interval !== "1m") {
+        return response(nativeCandleFixture(payload.req));
+      }
       return response([
         {
           t: payload.req.endTime,
@@ -2163,7 +2212,7 @@ async function verifySignalMarketMetadataCache() {
   assert.equal(calls.perpDexs, 1);
   assert.equal(calls.dexMeta, 1);
   assert.equal(calls.l2Book, 2);
-  assert.equal(calls.candleSnapshot, 2);
+  assert.equal(calls.candleSnapshot, 10);
 
   const repeated = makeRes();
 
@@ -2177,7 +2226,7 @@ async function verifySignalMarketMetadataCache() {
   assert.equal(calls.perpDexs, 1);
   assert.equal(calls.dexMeta, 1);
   assert.equal(calls.l2Book, 3);
-  assert.equal(calls.candleSnapshot, 3);
+  assert.equal(calls.candleSnapshot, 11);
 }
 
 async function verifySignalUpstreamTimeout() {
@@ -4011,7 +4060,7 @@ test(
       await verifyPersistRedisTimeout();
       await verifyPersistRedisBodyTimeout();
       await verifySignalRateLimitRecovery();
-      await verifySignalSingleCandleSnapshot();
+      await verifySignalCandleWindowsAndNativeSnapshots();
       await verifySignalMarketMetadataCache();
       await verifySignalUpstreamTimeout();
       await verifyIntelFailureLogging();

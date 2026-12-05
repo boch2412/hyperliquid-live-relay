@@ -1969,15 +1969,97 @@ function structureConflict(
   return conflicts;
 }
 
+// Validate the analytical evidence again at consumption time: an 8s relay
+// cache can straddle a candle boundary. READY alone must never certify it.
+function confirmedEmaEvidence(intel, direction, now = Date.now()) {
+  const analysis = intel?.live?.technicalAnalysis;
+  const coin = intel?.live?.market?.bookCoin ?? intel?.coin;
+  const intervals = { "4h": 14_400_000, "1h": 3_600_000, "15m": 900_000, "5m": 300_000 };
+  const validHeader =
+    analysis?.schemaVersion === 1 &&
+    analysis?.closedCandlesOnly === true &&
+    analysis?.warmupBars === 250 &&
+    typeof coin === "string" && coin.length > 0 &&
+    analysis?.coin === coin &&
+    Number.isSafeInteger(analysis?.asOf) &&
+    analysis.asOf >= 0 && analysis.asOf <= now;
+  const frames = {};
+  const directions = {};
+  const positive = (value) => Number.isFinite(value) && value > 0;
+  const percent = (value, reference) => ((value - reference) / reference) * 100;
+
+  for (const [interval, duration] of Object.entries(intervals)) {
+    const frame = analysis?.timeframes?.[interval];
+    const expectedEnd = Math.floor(now / duration) * duration - 1;
+    const valid = validHeader &&
+      frame?.status === "READY" && frame?.confirmed === true &&
+      frame?.reason === null && Array.isArray(frame?.reasons) && frame.reasons.length === 0 &&
+      frame?.coin === coin && frame?.interval === interval &&
+      frame?.asOf === analysis.asOf &&
+      frame?.barCount === 250 && frame?.requiredBars === 250 &&
+      frame?.lastCloseTime === expectedEnd &&
+      frame?.expectedLastCloseTime === expectedEnd &&
+      frame?.lastOpenTime === expectedEnd + 1 - duration &&
+      Math.floor(analysis.asOf / duration) * duration - 1 === expectedEnd &&
+      [frame?.lastOpen, frame?.lastClose, frame?.ema20, frame?.ema50,
+        frame?.previousEma20, frame?.previousEma50].every(positive) &&
+      [frame?.returnPct, frame?.slope20, frame?.slope50,
+        frame?.slope20Pct, frame?.slope50Pct,
+        frame?.deviation20Pct, frame?.deviation50Pct].every(Number.isFinite) &&
+      frame.returnPct === percent(frame.lastClose, frame.lastOpen) &&
+      frame.slope20 === frame.ema20 - frame.previousEma20 &&
+      frame.slope50 === frame.ema50 - frame.previousEma50 &&
+      frame.slope20Pct === percent(frame.ema20, frame.previousEma20) &&
+      frame.slope50Pct === percent(frame.ema50, frame.previousEma50) &&
+      frame.deviation20Pct === percent(frame.lastClose, frame.ema20) &&
+      frame.deviation50Pct === percent(frame.lastClose, frame.ema50);
+
+    frames[interval] = valid ? frame : null;
+    // Derive direction from numeric evidence, never trust a ready/aligned label.
+    directions[interval] = !valid ? null
+      : frame.ema20 > frame.ema50 && frame.slope20 > 0 && frame.slope50 > 0 ? 1
+        : frame.ema20 < frame.ema50 && frame.slope20 < 0 && frame.slope50 < 0 ? -1 : 0;
+  }
+
+  const confirmedM15M60 = frames["15m"] != null && frames["1h"] != null;
+  const m15 = frames["15m"]?.returnPct;
+  const m60 = frames["1h"]?.returnPct;
+  // Keep the existing 0.03% threshold and observed direction; add native-bar
+  // confirmation without replacing the legacy rolling-momentum strategy.
+  const m15M60Direction = !confirmedM15M60 ? "UNKNOWN"
+    : direction !== 0 && Math.abs(m15) >= 0.03 && Math.abs(m60) >= 0.03 &&
+      Math.sign(m15) === direction && Math.sign(m60) === direction ? "PASS" : "FAIL";
+  const h4 = directions["4h"];
+  const h4NonAdverse = h4 == null || h4 === 0 || direction === 0 ? "UNKNOWN"
+    : h4 === direction ? "PASS" : "FAIL";
+  const confirmedTimeframes = analysis?.confirmedTimeframes === true &&
+    Object.values(frames).every((frame) => frame != null);
+  const allDirections = Object.values(directions);
+  const emaAlignment = !confirmedTimeframes ? "UNKNOWN"
+    : allDirections.every((value) => value !== 0 && value === allDirections[0]) ? "ALIGNED"
+      : allDirections.some((value) => value === 1) && allDirections.some((value) => value === -1)
+        ? "CONFLICT" : "NEUTRAL";
+
+  return {
+    confirmedTimeframes,
+    confirmedM15M60,
+    m15M60Direction,
+    h4NonAdverse,
+    emaAlignment,
+    frameStatus: Object.fromEntries(Object.entries(frames).map(([key, value]) => [key, value ? "READY" : "UNKNOWN"])),
+    checkedAt: now,
+  };
+}
+
 function shortTermAssessment(intel, execution, quality) {
   const checks = [];
   const missingChecks = [];
   // Do not let Number(null/"") turn absent short-term evidence into zero.
   // Keep the legacy swing numeric conversion and scoring untouched.
   const number = (value) =>
-    value == null || value === "" || typeof value === "boolean"
-      ? null
-      : n(value);
+    typeof value === "number" ? (Number.isFinite(value) ? value : null)
+      : typeof value === "string" && /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())
+        ? n(value) : null;
 
   const m15 =
     number(intel?.live?.momentum?.m15?.returnPct);
@@ -1993,9 +2075,15 @@ function shortTermAssessment(intel, execution, quality) {
       ? Math.sign(m60)
       : 0;
 
-  // signal.js supplies rolling 1m-candle windows, not confirmed 15m/1h
-  // bars. Preserve the observed direction, but do not certify this group.
-  missingChecks.push("m15_m60_direction");
+  const emaEvidence = confirmedEmaEvidence(intel, direction);
+  if (emaEvidence.m15M60Direction === "UNKNOWN") {
+    missingChecks.push("m15_m60_direction");
+  } else {
+    checks.push({
+      name: "m15_m60_direction",
+      passed: emaEvidence.m15M60Direction === "PASS",
+    });
+  }
 
   const history60 =
     intel?.history?.windows?.m60;
@@ -2104,9 +2192,8 @@ function shortTermAssessment(intel, execution, quality) {
     checks.length;
 
   // Execution/data quality are separate gates, never extra signal groups.
-  // No confirmed 4h non-adverse evidence is exposed by the current source.
   const evidenceComplete = missingChecks.length === 0;
-  const confirmedTimeframes = false;
+  const confirmedTimeframes = emaEvidence.confirmedTimeframes;
   let grade = missingChecks.length ? "UNKNOWN" : "NO_EDGE";
 
   if (
@@ -2115,6 +2202,7 @@ function shortTermAssessment(intel, execution, quality) {
     quality >= 0.7 &&
     evidenceComplete &&
     confirmedTimeframes &&
+    emaEvidence.h4NonAdverse === "PASS" &&
     direction !== 0
   ) {
     grade = "A";
@@ -2134,11 +2222,10 @@ function shortTermAssessment(intel, execution, quality) {
         (x) => x.name
       );
 
-  upgradeConditions.push(
-    ...missingChecks,
-    "confirmed_m15_m60_required",
-    "h4_non_adverse_required"
-  );
+  upgradeConditions.push(...missingChecks);
+  if (!emaEvidence.confirmedM15M60) upgradeConditions.push("confirmed_m15_m60_required");
+  if (!confirmedTimeframes) upgradeConditions.push("confirmed_h4_h1_m15_m5_required");
+  if (emaEvidence.h4NonAdverse !== "PASS") upgradeConditions.push("h4_non_adverse_required");
   if (!(execution?.score >= 0.7)) upgradeConditions.push("execution_quality");
   if (!(quality >= 0.7)) upgradeConditions.push("data_quality");
 
@@ -2156,11 +2243,14 @@ function shortTermAssessment(intel, execution, quality) {
     daytradeChecksPassed: passed,
     daytradeChecksTotal: total,
     checks,
+    emaEvidence,
     dataQuality: {
-      status: quality < 0.7 ? "DEGRADED" : "INCOMPLETE",
+      status: quality < 0.7 ? "DEGRADED"
+        : evidenceComplete && confirmedTimeframes && emaEvidence.h4NonAdverse !== "UNKNOWN"
+          ? "NORMAL" : "INCOMPLETE",
       score: quality,
-      confirmedTimeframes: "UNKNOWN",
-      h4NonAdverse: "UNKNOWN",
+      confirmedTimeframes: confirmedTimeframes ? "PASS" : "UNKNOWN",
+      h4NonAdverse: emaEvidence.h4NonAdverse,
     },
     missingChecks:
       [...new Set(missingChecks)],
@@ -2384,6 +2474,7 @@ function evaluate(intel) {
     upgradeConditions:
       shortTerm.upgradeConditions,
 marketSnapshot: {
+  technicalAnalysis: intel?.live?.technicalAnalysis ?? null,
   price: {
     bid:
       intel?.live?.price?.bid ?? null,
