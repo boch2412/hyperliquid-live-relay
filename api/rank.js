@@ -2051,6 +2051,140 @@ function confirmedEmaEvidence(intel, direction, now = Date.now()) {
   };
 }
 
+// BEGIN SETUP SHADOW ANALYTICS
+// Display-only observations. No report field, query parameter, or environment
+// variable can promote these proposed thresholds into the seven trading gates.
+function confirmedSetupEvidence(intel, direction, emaEvidence, now = Date.now()) {
+  const report = intel?.live?.setupAnalysis;
+  const analysis = intel?.live?.technicalAnalysis;
+  const coin = intel?.live?.market?.bookCoin ?? intel?.coin;
+  const intervals = { "4h": 14_400_000, "1h": 3_600_000, "15m": 900_000, "5m": 300_000 };
+  const headerValid =
+    report?.schemaVersion === 1 && report?.policyVersion === "setup-shadow-v1" &&
+    report?.analysisOnly === true && report?.thresholdsApproved === false &&
+    report?.appliedToTrading === false && report?.closedCandlesOnly === true &&
+    report?.policy?.version === report.policyVersion && report?.policy?.approved === false &&
+    typeof coin === "string" && coin.length > 0 && report?.coin === coin &&
+    Number.isSafeInteger(report?.asOf) && report.asOf >= 0 && report.asOf <= now &&
+    report.asOf === analysis?.asOf;
+  const frameStatus = Object.fromEntries(Object.entries(intervals).map(([interval, duration]) => {
+    const frame = report?.source?.timeframes?.[interval];
+    const expectedEnd = Math.floor(now / duration) * duration - 1;
+    const valid = headerValid && emaEvidence?.frameStatus?.[interval] === "READY" &&
+      frame?.status === "READY" && frame?.barCount === 250 &&
+      frame?.lastCloseTime === expectedEnd &&
+      Math.floor(report.asOf / duration) * duration - 1 === expectedEnd;
+    return [interval, valid ? "READY" : "UNKNOWN"];
+  }));
+  const directionName = direction === 1 ? "LONG" : direction === -1 ? "SHORT" : "NEUTRAL";
+  const proposed = report?.byDirection?.[directionName];
+  const unknown = (reason) => ({ status: "UNKNOWN", reason, reasons: [reason], metrics: null, event: null });
+  const positive = value => Number.isFinite(value) && value > 0;
+  const time = value => Number.isSafeInteger(value) && value >= 0;
+  const expectedEnd = interval => Math.floor(now / intervals[interval]) * intervals[interval] - 1;
+  const validShape = shape => shape?.confirmed === true && shape?.directionalBody === true &&
+    Number.isFinite(shape.closeLocation) && shape.closeLocation >= 0.65 && shape.closeLocation <= 1;
+  const validPricePass = value => {
+    const event = value.event;
+    const metrics = value.metrics;
+    if (!event || event.interval !== "15m" || event.direction !== directionName ||
+        ![event.level, event.atr, event.band, event.referenceEma].every(positive) ||
+        ![20, 50].includes(event.emaPeriod) ||
+        ![event.referenceCloseTime, event.touchOpenTime, event.touchCloseTime,
+          event.confirmationOpenTime, event.confirmationCloseTime].every(time) ||
+        event.touchOpenTime % intervals["15m"] !== 0 ||
+        event.touchCloseTime !== event.touchOpenTime + intervals["15m"] - 1 ||
+        event.touchCloseTime >= event.confirmationOpenTime ||
+        event.confirmationCloseTime !== expectedEnd("15m") ||
+        event.confirmationOpenTime !== event.confirmationCloseTime + 1 - intervals["15m"] ||
+        event.referenceCloseTime !== Math.floor(event.touchOpenTime / intervals["4h"]) * intervals["4h"] - 1 ||
+        event.referenceWarmupBars !== 250 - (expectedEnd("4h") - event.referenceCloseTime) / intervals["4h"] ||
+        event.referenceWarmupBars < 200 || event.referenceWarmupBars > 250 ||
+        event.band !== event.atr * 0.25 ||
+        event.confirmationOpenTime - event.touchOpenTime > 4 * intervals["15m"] ||
+        !positive(metrics?.confirmationClose) || !validShape(metrics?.confirmationShape) ||
+        !Number.isFinite(metrics?.confirmationDistanceAtr) ||
+        metrics.confirmationDistanceAtr <= 0.25 || metrics.confirmationDistanceAtr > 1 ||
+        metrics.confirmationDistanceAtr !== direction * (metrics.confirmationClose - event.level) / event.atr) return false;
+    if (!positive(metrics.m5LastClose) || metrics.m5LastCloseTime !== expectedEnd("5m") ||
+        !Number.isFinite(metrics.m5ConfirmationDistanceAtr) ||
+        metrics.m5ConfirmationDistanceAtr !== direction * (metrics.m5LastClose - event.level) / event.atr ||
+        (metrics.m5LastCloseTime > event.confirmationCloseTime &&
+          (metrics.m5ConfirmationDistanceAtr < -0.25 || metrics.m5ConfirmationDistanceAtr > 1))) return false;
+    const aligned = Object.keys(intervals).every(interval => {
+      const frame = analysis.timeframes[interval];
+      return Math.sign(frame.ema20 - frame.ema50) === direction &&
+        Math.sign(frame.slope20) === direction && Math.sign(frame.slope50) === direction;
+    });
+    if (!aligned) return false;
+    if (value.kind === "BREAKOUT_RETEST") {
+      return [event.breakoutOpenTime, event.breakoutCloseTime, event.rangeStartTime, event.rangeEndTime].every(time) &&
+        event.breakoutOpenTime % intervals["15m"] === 0 &&
+        event.breakoutCloseTime === event.breakoutOpenTime + intervals["15m"] - 1 &&
+        event.breakoutCloseTime < event.touchOpenTime &&
+        event.confirmationOpenTime - event.breakoutOpenTime <= 8 * intervals["15m"] &&
+        Math.abs(event.referenceEma - event.level) <= event.band &&
+        event.rangeStartTime === event.breakoutOpenTime - 20 * intervals["15m"] &&
+        event.rangeEndTime === event.breakoutOpenTime - 1;
+    }
+    return value.kind === (direction === 1 ? "EMA_PULLBACK" : "EMA_RALLY") && event.level === event.referenceEma;
+  };
+  const validVolumePass = value => ["15m", "5m"].every(interval => {
+    const key = interval === "15m" ? "m15" : "m5";
+    const summary = value.metrics?.[key];
+    return summary?.status === "READY" && summary?.lastCloseTime === expectedEnd(interval) &&
+      [summary.baselineMean, summary.baselineMedian].every(positive) &&
+      Number.isFinite(summary.lastVolume) && summary.lastVolume >= 0 &&
+      summary.baselineBars === 20 && Number.isInteger(summary.positiveBaselineBars) &&
+      summary.positiveBaselineBars >= 16 && summary.positiveBaselineBars <= 20 &&
+      [summary.meanRatio, summary.medianRatio].every(Number.isFinite) &&
+      summary.meanRatio === summary.lastVolume / summary.baselineMean &&
+      summary.medianRatio === summary.lastVolume / summary.baselineMedian &&
+      summary.meanRatio >= (interval === "15m" ? 1.5 : 1.2) &&
+      summary.medianRatio >= (interval === "15m" ? 1.5 : 1.2) &&
+      validShape(value.metrics?.[`${key}Shape`]);
+  });
+  const observe = (name, requiredFrames) => {
+    if (!headerValid) return unknown(report == null ? "setup_analysis_unavailable" : "invalid_setup_analysis");
+    if (directionName === "NEUTRAL") return unknown("observed_direction_unavailable");
+    if (requiredFrames.some(interval => frameStatus[interval] !== "READY")) {
+      return unknown("source_candles_stale_or_unavailable");
+    }
+    const value = proposed?.[name];
+    if (!value || !["PASS", "FAIL", "UNKNOWN"].includes(value.status) ||
+        !Array.isArray(value.reasons) || !value.reasons.every(reason => typeof reason === "string")) {
+      return unknown("invalid_setup_result");
+    }
+    if (value.status === "PASS" && !(name === "pullbackOrRetest" ? validPricePass(value) : validVolumePass(value))) {
+      return unknown("invalid_setup_result");
+    }
+    // Copy descriptive fields only; never propagate an upstream approval flag.
+    return {
+      status: value.status,
+      reason: typeof value.reason === "string" ? value.reason : null,
+      reasons: value.reasons,
+      kind: value.kind ?? null,
+      event: value.event ?? null,
+      metrics: value.metrics ?? null,
+    };
+  };
+  return {
+    schemaVersion: 1,
+    policyVersion: "setup-shadow-v1",
+    analysisOnly: true,
+    thresholdsApproved: false,
+    appliedToTrading: false,
+    tradingGateStatus: "UNKNOWN",
+    approvalReason: "thresholds_not_approved",
+    direction: directionName,
+    sourceAsOf: headerValid ? report.asOf : null,
+    checkedAt: now,
+    frameStatus,
+    pullbackOrRetest: observe("pullbackOrRetest", Object.keys(intervals)),
+    volumeExpansion: observe("volumeExpansion", ["15m", "5m"]),
+  };
+}
+// END SETUP SHADOW ANALYTICS
 function shortTermAssessment(intel, execution, quality) {
   const checks = [];
   const missingChecks = [];
@@ -2244,6 +2378,9 @@ function shortTermAssessment(intel, execution, quality) {
     daytradeChecksTotal: total,
     checks,
     emaEvidence,
+    // BEGIN SETUP SHADOW ANALYTICS
+    setupEvidence: confirmedSetupEvidence(intel, direction, emaEvidence),
+    // END SETUP SHADOW ANALYTICS
     dataQuality: {
       status: quality < 0.7 ? "DEGRADED"
         : evidenceComplete && confirmedTimeframes && emaEvidence.h4NonAdverse !== "UNKNOWN"
@@ -2474,6 +2611,9 @@ function evaluate(intel) {
     upgradeConditions:
       shortTerm.upgradeConditions,
 marketSnapshot: {
+  // BEGIN SETUP SHADOW ANALYTICS
+  setupAnalysis: intel?.live?.setupAnalysis ?? null,
+  // END SETUP SHADOW ANALYTICS
   technicalAnalysis: intel?.live?.technicalAnalysis ?? null,
   price: {
     bid:

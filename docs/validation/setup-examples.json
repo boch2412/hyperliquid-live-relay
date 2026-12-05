@@ -1,0 +1,390 @@
+{
+  "synthetic": true,
+  "policyVersion": "setup-shadow-v1",
+  "cases": [
+    {
+      "fixture": "pullback",
+      "direction": "LONG",
+      "asOf": 1796475720000,
+      "analysisOnly": true,
+      "thresholdsApproved": false,
+      "appliedToTrading": false,
+      "pullbackOrRetest": {
+        "status": "PASS",
+        "reason": null,
+        "reasons": [],
+        "kind": "EMA_PULLBACK",
+        "event": {
+          "interval": "15m",
+          "direction": "LONG",
+          "level": 123.94999999999999,
+          "atr": 0.5071428571428568,
+          "band": 0.1267857142857142,
+          "emaPeriod": 20,
+          "referenceCloseTime": 1796471999999,
+          "referenceEma": 123.94999999999999,
+          "referenceWarmupBars": 250,
+          "touchOpenTime": 1796473800000,
+          "touchCloseTime": 1796474699999,
+          "confirmationOpenTime": 1796474700000,
+          "confirmationCloseTime": 1796475599999,
+          "breakoutOpenTime": null,
+          "breakoutCloseTime": null,
+          "rangeStartTime": null,
+          "rangeEndTime": null
+        },
+        "metrics": {
+          "directions": {
+            "4h": "LONG",
+            "1h": "LONG",
+            "15m": "LONG",
+            "5m": "LONG"
+          },
+          "confirmationDistanceAtr": 0.6901408450704398,
+          "confirmationClose": 124.3,
+          "confirmationShape": {
+            "directionalBody": true,
+            "closeLocation": 0.857142857142863,
+            "confirmed": true
+          },
+          "m5LastCloseTime": 1796475599999,
+          "m5LastClose": 124.3,
+          "m5ConfirmationDistanceAtr": 0.6901408450704398
+        }
+      },
+      "volumeExpansion": {
+        "status": "PASS",
+        "reason": null,
+        "reasons": [],
+        "kind": null,
+        "event": null,
+        "metrics": {
+          "m15": {
+            "status": "READY",
+            "reason": null,
+            "reasons": [],
+            "lastVolume": 15,
+            "baselineMean": 10,
+            "baselineMedian": 10,
+            "positiveBaselineBars": 20,
+            "baselineBars": 20,
+            "lastCloseTime": 1796475599999,
+            "meanRatio": 1.5,
+            "medianRatio": 1.5
+          },
+          "m5": {
+            "status": "READY",
+            "reason": null,
+            "reasons": [],
+            "lastVolume": 12,
+            "baselineMean": 10,
+            "baselineMedian": 10,
+            "positiveBaselineBars": 20,
+            "baselineBars": 20,
+            "lastCloseTime": 1796475599999,
+            "meanRatio": 1.2,
+            "medianRatio": 1.2
+          },
+          "m15Shape": {
+            "directionalBody": true,
+            "closeLocation": 0.857142857142863,
+            "confirmed": true
+          },
+          "m5Shape": {
+            "directionalBody": true,
+            "closeLocation": 0.8000000000000114,
+            "confirmed": true
+          }
+        }
+      }
+    },
+    {
+      "fixture": "pullback",
+      "direction": "SHORT",
+      "asOf": 1796475720000,
+      "analysisOnly": true,
+      "thresholdsApproved": false,
+      "appliedToTrading": false,
+      "pullbackOrRetest": {
+        "status": "PASS",
+        "reason": null,
+        "reasons": [],
+        "kind": "EMA_RALLY",
+        "event": {
+          "interval": "15m",
+          "direction": "SHORT",
+          "level": 126.05000000000001,
+          "atr": 0.5071428571428568,
+          "band": 0.1267857142857142,
+          "emaPeriod": 20,
+          "referenceCloseTime": 1796471999999,
+          "referenceEma": 126.05000000000001,
+          "referenceWarmupBars": 250,
+          "touchOpenTime": 1796473800000,
+          "touchCloseTime": 1796474699999,
+          "confirmationOpenTime": 1796474700000,
+          "confirmationCloseTime": 1796475599999,
+          "breakoutOpenTime": null,
+          "breakoutCloseTime": null,
+          "rangeStartTime": null,
+          "rangeEndTime": null
+        },
+        "metrics": {
+          "directions": {
+            "4h": "SHORT",
+            "1h": "SHORT",
+            "15m": "SHORT",
+            "5m": "SHORT"
+          },
+          "confirmationDistanceAtr": 0.6901408450704398,
+          "confirmationClose": 125.7,
+          "confirmationShape": {
+            "directionalBody": true,
+            "closeLocation": 0.857142857142863,
+            "confirmed": true
+          },
+          "m5LastCloseTime": 1796475599999,
+          "m5LastClose": 125.7,
+          "m5ConfirmationDistanceAtr": 0.6901408450704398
+        }
+      },
+      "volumeExpansion": {
+        "status": "PASS",
+        "reason": null,
+        "reasons": [],
+        "kind": null,
+        "event": null,
+        "metrics": {
+          "m15": {
+            "status": "READY",
+            "reason": null,
+            "reasons": [],
+            "lastVolume": 15,
+            "baselineMean": 10,
+            "baselineMedian": 10,
+            "positiveBaselineBars": 20,
+            "baselineBars": 20,
+            "lastCloseTime": 1796475599999,
+            "meanRatio": 1.5,
+            "medianRatio": 1.5
+          },
+          "m5": {
+            "status": "READY",
+            "reason": null,
+            "reasons": [],
+            "lastVolume": 12,
+            "baselineMean": 10,
+            "baselineMedian": 10,
+            "positiveBaselineBars": 20,
+            "baselineBars": 20,
+            "lastCloseTime": 1796475599999,
+            "meanRatio": 1.2,
+            "medianRatio": 1.2
+          },
+          "m15Shape": {
+            "directionalBody": true,
+            "closeLocation": 0.857142857142863,
+            "confirmed": true
+          },
+          "m5Shape": {
+            "directionalBody": true,
+            "closeLocation": 0.8000000000000114,
+            "confirmed": true
+          }
+        }
+      }
+    },
+    {
+      "fixture": "retest",
+      "direction": "LONG",
+      "asOf": 1796475720000,
+      "analysisOnly": true,
+      "thresholdsApproved": false,
+      "appliedToTrading": false,
+      "pullbackOrRetest": {
+        "status": "PASS",
+        "reason": null,
+        "reasons": [],
+        "kind": "BREAKOUT_RETEST",
+        "event": {
+          "interval": "15m",
+          "direction": "LONG",
+          "level": 123.95,
+          "atr": 0.5,
+          "band": 0.125,
+          "emaPeriod": 20,
+          "referenceCloseTime": 1796471999999,
+          "referenceEma": 123.94999999999999,
+          "referenceWarmupBars": 250,
+          "touchOpenTime": 1796473800000,
+          "touchCloseTime": 1796474699999,
+          "confirmationOpenTime": 1796474700000,
+          "confirmationCloseTime": 1796475599999,
+          "breakoutOpenTime": 1796472000000,
+          "breakoutCloseTime": 1796472899999,
+          "rangeStartTime": 1796454000000,
+          "rangeEndTime": 1796471999999
+        },
+        "metrics": {
+          "directions": {
+            "4h": "LONG",
+            "1h": "LONG",
+            "15m": "LONG",
+            "5m": "LONG"
+          },
+          "confirmationDistanceAtr": 0.5999999999999943,
+          "confirmationClose": 124.25,
+          "confirmationShape": {
+            "directionalBody": true,
+            "closeLocation": 0.8333333333333413,
+            "confirmed": true
+          },
+          "m5LastCloseTime": 1796475599999,
+          "m5LastClose": 124.25,
+          "m5ConfirmationDistanceAtr": 0.5999999999999943
+        }
+      },
+      "volumeExpansion": {
+        "status": "PASS",
+        "reason": null,
+        "reasons": [],
+        "kind": null,
+        "event": null,
+        "metrics": {
+          "m15": {
+            "status": "READY",
+            "reason": null,
+            "reasons": [],
+            "lastVolume": 15,
+            "baselineMean": 10,
+            "baselineMedian": 10,
+            "positiveBaselineBars": 20,
+            "baselineBars": 20,
+            "lastCloseTime": 1796475599999,
+            "meanRatio": 1.5,
+            "medianRatio": 1.5
+          },
+          "m5": {
+            "status": "READY",
+            "reason": null,
+            "reasons": [],
+            "lastVolume": 12,
+            "baselineMean": 10,
+            "baselineMedian": 10,
+            "positiveBaselineBars": 20,
+            "baselineBars": 20,
+            "lastCloseTime": 1796475599999,
+            "meanRatio": 1.2,
+            "medianRatio": 1.2
+          },
+          "m15Shape": {
+            "directionalBody": true,
+            "closeLocation": 0.8333333333333413,
+            "confirmed": true
+          },
+          "m5Shape": {
+            "directionalBody": true,
+            "closeLocation": 0.8000000000000114,
+            "confirmed": true
+          }
+        }
+      }
+    },
+    {
+      "fixture": "retest",
+      "direction": "SHORT",
+      "asOf": 1796475720000,
+      "analysisOnly": true,
+      "thresholdsApproved": false,
+      "appliedToTrading": false,
+      "pullbackOrRetest": {
+        "status": "PASS",
+        "reason": null,
+        "reasons": [],
+        "kind": "BREAKOUT_RETEST",
+        "event": {
+          "interval": "15m",
+          "direction": "SHORT",
+          "level": 126.05,
+          "atr": 0.5,
+          "band": 0.125,
+          "emaPeriod": 20,
+          "referenceCloseTime": 1796471999999,
+          "referenceEma": 126.05000000000001,
+          "referenceWarmupBars": 250,
+          "touchOpenTime": 1796473800000,
+          "touchCloseTime": 1796474699999,
+          "confirmationOpenTime": 1796474700000,
+          "confirmationCloseTime": 1796475599999,
+          "breakoutOpenTime": 1796472000000,
+          "breakoutCloseTime": 1796472899999,
+          "rangeStartTime": 1796454000000,
+          "rangeEndTime": 1796471999999
+        },
+        "metrics": {
+          "directions": {
+            "4h": "SHORT",
+            "1h": "SHORT",
+            "15m": "SHORT",
+            "5m": "SHORT"
+          },
+          "confirmationDistanceAtr": 0.5999999999999943,
+          "confirmationClose": 125.75,
+          "confirmationShape": {
+            "directionalBody": true,
+            "closeLocation": 0.8333333333333413,
+            "confirmed": true
+          },
+          "m5LastCloseTime": 1796475599999,
+          "m5LastClose": 125.75,
+          "m5ConfirmationDistanceAtr": 0.5999999999999943
+        }
+      },
+      "volumeExpansion": {
+        "status": "PASS",
+        "reason": null,
+        "reasons": [],
+        "kind": null,
+        "event": null,
+        "metrics": {
+          "m15": {
+            "status": "READY",
+            "reason": null,
+            "reasons": [],
+            "lastVolume": 15,
+            "baselineMean": 10,
+            "baselineMedian": 10,
+            "positiveBaselineBars": 20,
+            "baselineBars": 20,
+            "lastCloseTime": 1796475599999,
+            "meanRatio": 1.5,
+            "medianRatio": 1.5
+          },
+          "m5": {
+            "status": "READY",
+            "reason": null,
+            "reasons": [],
+            "lastVolume": 12,
+            "baselineMean": 10,
+            "baselineMedian": 10,
+            "positiveBaselineBars": 20,
+            "baselineBars": 20,
+            "lastCloseTime": 1796475599999,
+            "meanRatio": 1.2,
+            "medianRatio": 1.2
+          },
+          "m15Shape": {
+            "directionalBody": true,
+            "closeLocation": 0.8333333333333413,
+            "confirmed": true
+          },
+          "m5Shape": {
+            "directionalBody": true,
+            "closeLocation": 0.8000000000000114,
+            "confirmed": true
+          }
+        }
+      }
+    }
+  ]
+}

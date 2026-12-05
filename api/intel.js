@@ -319,6 +319,8 @@ export default async function handler(req, res) {
           live?.momentum ?? null,
         technicalAnalysis:
           live?.technicalAnalysis ?? null,
+        setupAnalysis:
+          live?.setupAnalysis ?? null,
         timing: live?.timing ?? null,
       },
 

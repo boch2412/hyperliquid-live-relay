@@ -5,6 +5,7 @@ import {
   unknownTimeframe,
   buildEmaAnalysis,
 } from "../lib/ema-analysis.js";
+import { buildSetupAnalysis, unknownSetupAnalysis } from "../lib/setup-analysis.js";
 
 const HL_INFO = "https://api.hyperliquid.xyz/info";
 const FRESH_MS = 10_000;
@@ -658,7 +659,7 @@ async function confirmedCandleFrame(coin, interval, asOf) {
 
   const cached = confirmedCandleCache.get(key);
   if (cached?.endTime === req.endTime && now < cached.expiresAt) {
-    return analyzeTimeframe(cached.candles, context);
+    return { frame: analyzeTimeframe(cached.candles, context), candles: cached.candles };
   }
 
   try {
@@ -687,11 +688,15 @@ async function confirmedCandleFrame(coin, interval, asOf) {
         .finally(() => confirmedCandleInFlight.delete(inFlightKey));
       confirmedCandleInFlight.set(inFlightKey, pending);
     }
-    return analyzeTimeframe(await pending, context);
+    const candles = await pending;
+    return { frame: analyzeTimeframe(candles, context), candles };
   } catch (error) {
     return {
-      ...unknownTimeframe(context, "request_failed"),
-      error: String(error).slice(0, 200),
+      frame: {
+        ...unknownTimeframe(context, "request_failed"),
+        error: String(error).slice(0, 200),
+      },
+      candles: null,
     };
   }
 }
@@ -703,7 +708,12 @@ async function confirmedTimeframeFrames(coin, asOf) {
       await confirmedCandleFrame(coin, interval, asOf),
     ])
   );
-  return Object.fromEntries(entries);
+  // The same native responses feed both analyses. Raw arrays stay internal;
+  // no additional requests, wider windows, or changes to the OHLC cache gate.
+  return {
+    frames: Object.fromEntries(entries.map(([interval, result]) => [interval, result.frame])),
+    candlesByInterval: Object.fromEntries(entries.map(([interval, result]) => [interval, result.candles])),
+  };
 }
 
 export default async function handler(
@@ -757,7 +767,7 @@ coin = String(
     const [
       { data: book },
       momentum,
-      timeframeFrames,
+      nativeCandles,
     ] = await Promise.all([
       postInfo({
         type: "l2Book",
@@ -818,6 +828,15 @@ coin = String(
     const analysisCompletedAt = Date.now();
     const referenceFresh = live && bookTime <= analysisCompletedAt &&
       analysisCompletedAt - bookTime <= FRESH_MS;
+
+    const setupContext = { coin: market.bookCoin, asOf: receivedAt };
+    let setupAnalysis;
+    try {
+      setupAnalysis = buildSetupAnalysis(nativeCandles.candlesByInterval, setupContext);
+    } catch {
+      // An observational feature must not break the existing market response.
+      setupAnalysis = unknownSetupAnalysis(setupContext, "analysis_failed");
+    }
 
     return res
       .status(200)
@@ -915,12 +934,14 @@ coin = String(
 
         momentum,
 
-        technicalAnalysis: buildEmaAnalysis(timeframeFrames, {
+        technicalAnalysis: buildEmaAnalysis(nativeCandles.frames, {
           coin: market.bookCoin,
           asOf: receivedAt,
           referencePrice: referenceFresh ? mid : null,
           referenceTime: referenceFresh ? bookTime : null,
         }),
+
+        setupAnalysis,
 
         timing: {
           bookTime,

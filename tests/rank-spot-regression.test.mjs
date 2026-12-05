@@ -127,7 +127,9 @@ function makeRes() {
 }
 
 test("spot additions preserve all legacy rank source, including trading gates and 429 limits", () => {
-  const legacy = source.replace(/^[ \t]*\/\/ BEGIN BTC SPOT ANALYTICS[\s\S]*?^[ \t]*\/\/ END BTC SPOT ANALYTICS\r?\n?/gm, "");
+  const legacy = source
+    .replace(/^[ \t]*\/\/ BEGIN SETUP SHADOW ANALYTICS[\s\S]*?^[ \t]*\/\/ END SETUP SHADOW ANALYTICS\r?\n?/gm, "")
+    .replace(/^[ \t]*\/\/ BEGIN BTC SPOT ANALYTICS[\s\S]*?^[ \t]*\/\/ END BTC SPOT ANALYTICS\r?\n?/gm, "");
   const normalized = legacy.split("\n").filter(line => line.trim()).map(line => line.trimEnd()).join("\n");
   assert.equal(createHash("sha256").update(normalized).digest("hex"), BASE_SOURCE_SHA256,
     `non-spot rank code must remain identical to ${BASE_COMMIT}`);
@@ -287,12 +289,12 @@ test("default rank path uses only existing sources and retains its response cont
   const repeated = makeRes();
   await clock.finish(rank.handler({ url: "/api/rank" }, repeated));
   assert.equal(seen.length, 6, "ordinary rank still shares its original cache");
-  // The current EMA implementation revalidates evidence at consumption time.
+  // EMA and observational setup evidence are revalidated at consumption time.
   // The first evaluation precedes the persistence request by 200ms; a cached
   // second request therefore advances checkedAt without changing any decision.
   const expected = structuredClone(res.body);
   const evidence = new Set([expected.best, expected.bestActionable, ...expected.ranking]
-    .filter(Boolean).map(row => row.shortTerm.emaEvidence));
+    .filter(Boolean).flatMap(row => [row.shortTerm.emaEvidence, row.shortTerm.setupEvidence]));
   for (const row of evidence) {
     assert.equal(row.checkedAt, clock.epoch + 800);
     row.checkedAt = clock.epoch + 1000;
