@@ -1,0 +1,45 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> hyperliquid-live-relay@1.1.0 test
+> node --test tests/*.test.mjs
+
+▶ health response body deadline and compatibility
+  ✔ abort a body stalled after HTTP 200 headers (28.700882ms)
+  ✔ JSON success (6.490306ms)
+  ✔ non-JSON success (1.483584ms)
+  ✔ upstream HTTP error (1.146507ms)
+  ✔ preserve non-timeout body errors (0.919151ms)
+✔ health response body deadline and compatibility (44.503143ms)
+✔ rank screener exposes conditional daytrade candidates without changing strict candidates (18.536382ms)
+✔ rank exposes short-term daytrade classification without weakening swing gate (17.483986ms)
+✔ execution/data quality cannot inflate seven evidence groups into A (3.161761ms)
+✔ missing/null inputs remain UNKNOWN, not failed or zero-valued evidence (0.576129ms)
+✔ opposing Top5/Top20 cannot pass by weighted cancellation (0.266087ms)
+✔ stale or incomplete history cannot produce A despite good execution (2.641677ms)
+✔ short-term data quality is separate from unchanged swing evaluation (9.066599ms)
+✔ omitted and empty screener limits use the documented default (1.054332ms)
+✔ explicit screener limits preserve the 5..24 bounds (0.214166ms)
+✔ final daytrade gate requires 5/7, execution >= 0.70, and normal data (0.889439ms)
+✔ rank exposes a separately gated daytradeCandidates list (0.36831ms)
+{"event":"persistence_degraded","reason":"redis_quota_exhausted","mode":"watchrank","coinCount":18,"quotaCircuitOpen":true,"error":"Error: Redis 400: {\"error\":\"ERR max requests limit exceeded. Limit: 500000, Usage: 500000.\"}"}
+{"event":"persistence_degraded","reason":"redis_quota_exhausted","mode":"watchrank","coinCount":18,"quotaCircuitOpen":true,"error":"Error: Redis request skipped during quota cooldown: max requests limit exceeded"}
+{"event":"persistence_degraded","reason":"redis_quota_exhausted","mode":"persistence","coinCount":5,"quotaCircuitOpen":true,"error":"Error: Redis request skipped during quota cooldown: max requests limit exceeded"}
+{"event":"snapshot_skipped","reason":"redis_quota_exhausted","retryable":false,"error":"Error: Redis 400: {\"error\":\"ERR max requests limit exceeded. Limit: 500000, Usage: 500000.\"}"}
+✔ daytrade efficiency invariants (10487.075596ms)
+✔ groups split fills into one explicit campaign and computes actual costs once (2.048743ms)
+✔ does not reuse displayed fill PnL or subtract its embedded entry fee again (0.289919ms)
+✔ preserves the explicit strategy horizon instead of inferring it from hold time (0.259282ms)
+✔ keeps unknown funding and order state incomplete instead of assuming zero or canceled (0.259614ms)
+✔ rejects duplicate fills, over-closes, and entry fills after closing begins (0.716491ms)
+✔ keeps the reported NEAR ladder unknown when order quantities and stop coverage are unverified (0.877697ms)
+✔ separates a complete ladder margin cap from stop-loss risk and detects post-stop re-entry (0.350782ms)
+✔ does not publish max loss when the stop cannot cover the complete ladder (0.203852ms)
+✔ library handler is POST-only and the existing decision endpoint exposes an opt-in mode (0.712871ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11230.591871

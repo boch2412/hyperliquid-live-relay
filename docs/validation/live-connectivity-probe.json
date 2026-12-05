@@ -1,0 +1,17 @@
+{
+  "kind": "live_connectivity_probe",
+  "probeAt": "2026-12-05T05:27:42.403Z",
+  "probeAtJST": "2026-12-05T14:27:42.403+09:00",
+  "scope": "One public spot record requested per exchange; HTTP/API response and JSON decoding only",
+  "timeoutMs": 5000,
+  "maxRetries": 0,
+  "fullWindowValidated": false,
+  "normalizationValidated": false,
+  "observations": [
+    { "exchange": "binance", "ok": false, "code": "TIMEOUT", "status": null },
+    { "exchange": "coinbase", "ok": true, "receivedAtMs": 1796448453305, "dataKeys": ["0"], "cursorAfter": "1166129631" },
+    { "exchange": "okx", "ok": true, "receivedAtMs": 1796448457751, "dataKeys": ["code", "data", "msg"], "cursorAfter": null },
+    { "exchange": "bybit", "ok": false, "code": "HTTP_ERROR", "status": 403 },
+    { "exchange": "kraken", "ok": true, "receivedAtMs": 1796448462403, "dataKeys": ["error", "result"], "cursorAfter": null }
+  ]
+}

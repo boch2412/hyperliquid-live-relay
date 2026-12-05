@@ -1,0 +1,771 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Bybit taker buy/sell normalization uses every trade ID, including repeated seq
+ok 1 - Bybit taker buy/sell normalization uses every trade ID, including repeated seq
+  ---
+  duration_ms: 11.326289
+  type: 'test'
+  ...
+# Subtest: a trade snapshot without acknowledged coverage cannot make complete 15m or 1h totals
+ok 2 - a trade snapshot without acknowledged coverage cannot make complete 15m or 1h totals
+  ---
+  duration_ms: 9.090603
+  type: 'test'
+  ...
+# Subtest: warmup completes 15m before 1h, and never completes the initial partial minute
+ok 3 - warmup completes 15m before 1h, and never completes the initial partial minute
+  ---
+  duration_ms: 0.741683
+  type: 'test'
+  ...
+# Subtest: a continuous quiet hour needs an event-time watermark before zero-volume minutes are complete
+ok 4 - a continuous quiet hour needs an event-time watermark before zero-volume minutes are complete
+  ---
+  duration_ms: 1.854079
+  type: 'test'
+  ...
+# Subtest: coverage stops at last received heartbeat, not at wall clock or an outgoing ping
+ok 5 - coverage stops at last received heartbeat, not at wall clock or an outgoing ping
+  ---
+  duration_ms: 4.806688
+  type: 'test'
+  ...
+# Subtest: disconnect and reconnect leave affected minute incomplete while preserving sound history
+ok 6 - disconnect and reconnect leave affected minute incomplete while preserving sound history
+  ---
+  duration_ms: 1.373416
+  type: 'test'
+  ...
+# Subtest: stale stream goes disconnected and cannot manufacture later zero-volume buckets
+ok 7 - stale stream goes disconnected and cannot manufacture later zero-volume buckets
+  ---
+  duration_ms: 1.713326
+  type: 'test'
+  ...
+# Subtest: invalid trade invalidates its minute but retains valid observations and adjacent minutes
+ok 8 - invalid trade invalidates its minute but retains valid observations and adjacent minutes
+  ---
+  duration_ms: 15.315997
+  type: 'test'
+  ...
+# Subtest: a delayed new trade retains observed volume but invalidates its previously covered minute
+ok 9 - a delayed new trade retains observed volume but invalidates its previously covered minute
+  ---
+  duration_ms: 1.530278
+  type: 'test'
+  ...
+# Subtest: malformed JSON and missing event times invalidate retained history without throwing
+ok 10 - malformed JSON and missing event times invalidate retained history without throwing
+  ---
+  duration_ms: 1.96833
+  type: 'test'
+  ...
+# Subtest: conflicting duplicate IDs invalidate both affected minutes and never double count
+ok 11 - conflicting duplicate IDs invalidate both affected minutes and never double count
+  ---
+  duration_ms: 0.812256
+  type: 'test'
+  ...
+# Subtest: bounded ID storage fails incomplete on overflow instead of recounting duplicates
+ok 12 - bounded ID storage fails incomplete on overflow instead of recounting duplicates
+  ---
+  duration_ms: 5.224079
+  type: 'test'
+  ...
+# Subtest: invalid sides, future timestamps and wrong symbols never become signed volume
+ok 13 - invalid sides, future timestamps and wrong symbols never become signed volume
+  ---
+  duration_ms: 0.958346
+  type: 'test'
+  ...
+# Subtest: storage is optional and accepts existing matching URL/token aliases
+ok 14 - storage is optional and accepts existing matching URL/token aliases
+  ---
+  duration_ms: 6.439761
+  type: 'test'
+  ...
+# Subtest: snapshot read carries deadline, validates schema and permits root to inspect stale data
+ok 15 - snapshot read carries deadline, validates schema and permits root to inspect stale data
+  ---
+  duration_ms: 12.398751
+  type: 'test'
+  ...
+# Subtest: storage outages, HTTP 200 errors and malformed snapshots fail with sanitized errors
+ok 16 - storage outages, HTTP 200 errors and malformed snapshots fail with sanitized errors
+  ---
+  duration_ms: 1.550593
+  type: 'test'
+  ...
+# Subtest: snapshot schema rejects missing minutes, negative amounts and inconsistent zero volume
+ok 17 - snapshot schema rejects missing minutes, negative amounts and inconsistent zero volume
+  ---
+  duration_ms: 3.333398
+  type: 'test'
+  ...
+# Subtest: worker snapshot SET uses expiring key and rejects storage failure
+ok 18 - worker snapshot SET uses expiring key and rejects storage failure
+  ---
+  duration_ms: 1.531582
+  type: 'test'
+  ...
+# Subtest: persistent worker subscribes only to BTC spot and publishes disconnected state on graceful stop
+ok 19 - persistent worker subscribes only to BTC spot and publishes disconnected state on graceful stop
+  ---
+  duration_ms: 10.950416
+  type: 'test'
+  ...
+# (node:13) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: health response body deadline and compatibility
+    # Subtest: abort a body stalled after HTTP 200 headers
+    ok 1 - abort a body stalled after HTTP 200 headers
+      ---
+      duration_ms: 27.35216
+      type: 'test'
+      ...
+    # Subtest: JSON success
+    ok 2 - JSON success
+      ---
+      duration_ms: 6.56778
+      type: 'test'
+      ...
+    # Subtest: non-JSON success
+    ok 3 - non-JSON success
+      ---
+      duration_ms: 1.670937
+      type: 'test'
+      ...
+    # Subtest: upstream HTTP error
+    ok 4 - upstream HTTP error
+      ---
+      duration_ms: 0.679886
+      type: 'test'
+      ...
+    # Subtest: preserve non-timeout body errors
+    ok 5 - preserve non-timeout body errors
+      ---
+      duration_ms: 0.429864
+      type: 'test'
+      ...
+    1..5
+ok 20 - health response body deadline and compatibility
+  ---
+  duration_ms: 43.159075
+  type: 'test'
+  ...
+# (node:14) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rank screener exposes conditional daytrade candidates without changing strict candidates
+ok 21 - rank screener exposes conditional daytrade candidates without changing strict candidates
+  ---
+  duration_ms: 18.569852
+  type: 'test'
+  ...
+# (node:24) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rank exposes short-term daytrade classification without weakening swing gate
+ok 22 - rank exposes short-term daytrade classification without weakening swing gate
+  ---
+  duration_ms: 23.445372
+  type: 'test'
+  ...
+# (node:31) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: execution/data quality cannot inflate seven evidence groups into A
+ok 23 - execution/data quality cannot inflate seven evidence groups into A
+  ---
+  duration_ms: 4.952416
+  type: 'test'
+  ...
+# Subtest: missing/null inputs remain UNKNOWN, not failed or zero-valued evidence
+ok 24 - missing/null inputs remain UNKNOWN, not failed or zero-valued evidence
+  ---
+  duration_ms: 0.528512
+  type: 'test'
+  ...
+# Subtest: opposing Top5/Top20 cannot pass by weighted cancellation
+ok 25 - opposing Top5/Top20 cannot pass by weighted cancellation
+  ---
+  duration_ms: 0.588903
+  type: 'test'
+  ...
+# Subtest: stale or incomplete history cannot produce A despite good execution
+ok 26 - stale or incomplete history cannot produce A despite good execution
+  ---
+  duration_ms: 1.98798
+  type: 'test'
+  ...
+# Subtest: short-term data quality is separate from unchanged swing evaluation
+ok 27 - short-term data quality is separate from unchanged swing evaluation
+  ---
+  duration_ms: 31.901134
+  type: 'test'
+  ...
+# (node:32) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: omitted and empty screener limits use the documented default
+ok 28 - omitted and empty screener limits use the documented default
+  ---
+  duration_ms: 0.909694
+  type: 'test'
+  ...
+# Subtest: explicit screener limits preserve the 5..24 bounds
+ok 29 - explicit screener limits preserve the 5..24 bounds
+  ---
+  duration_ms: 0.315704
+  type: 'test'
+  ...
+# (node:33) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: final daytrade gate requires 5/7, execution >= 0.70, and normal data
+ok 30 - final daytrade gate requires 5/7, execution >= 0.70, and normal data
+  ---
+  duration_ms: 3.71693
+  type: 'test'
+  ...
+# Subtest: rank exposes a separately gated daytradeCandidates list
+ok 31 - rank exposes a separately gated daytradeCandidates list
+  ---
+  duration_ms: 0.819218
+  type: 'test'
+  ...
+# (node:39) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real mode=spot integration uses five official spot sources, shared in-flight work and eight-second cache
+ok 32 - real mode=spot integration uses five official spot sources, shared in-flight work and eight-second cache
+  ---
+  duration_ms: 850.578267
+  type: 'test'
+  ...
+# Subtest: mode=spot survives simultaneous upstream failures and exposes UNKNOWN without changing normal rank
+ok 33 - mode=spot survives simultaneous upstream failures and exposes UNKNOWN without changing normal rank
+  ---
+  duration_ms: 811.462694
+  type: 'test'
+  ...
+# (node:80) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: spot additions preserve all legacy rank source, including trading gates and 429 limits
+ok 34 - spot additions preserve all legacy rank source, including trading gates and 429 limits
+  ---
+  duration_ms: 4.222241
+  type: 'test'
+  ...
+# Subtest: rank scheduler retains max two active requests and 200ms start spacing
+ok 35 - rank scheduler retains max two active requests and 200ms start spacing
+  ---
+  duration_ms: 13.850067
+  type: 'test'
+  ...
+# Subtest: rank 429 retries stop after four retries and can recover on the fifth attempt
+ok 36 - rank 429 retries stop after four retries and can recover on the fifth attempt
+  ---
+  duration_ms: 33.081325
+  type: 'test'
+  ...
+# Subtest: rank 429 respects Retry-After seconds and HTTP dates above exponential backoff
+ok 37 - rank 429 respects Retry-After seconds and HTTP dates above exponential backoff
+  ---
+  duration_ms: 6.720292
+  type: 'test'
+  ...
+# Subtest: rank cache remains single-flight for eight seconds and reloads at expiration
+ok 38 - rank cache remains single-flight for eight seconds and reloads at expiration
+  ---
+  duration_ms: 0.856692
+  type: 'test'
+  ...
+# Subtest: a rejected async loader is not cached as zero or retained as an in-flight result
+ok 39 - a rejected async loader is not cached as zero or retained as an in-flight result
+  ---
+  duration_ms: 7.514115
+  type: 'test'
+  ...
+# Subtest: rank transport aborts stalled responses and preserves non-429 upstream failures
+ok 40 - rank transport aborts stalled responses and preserves non-429 upstream failures
+  ---
+  duration_ms: 9.102031
+  type: 'test'
+  ...
+# Subtest: spot direction, missing venues, and stale observations cannot change legacy decisions
+ok 41 - spot direction, missing venues, and stale observations cannot change legacy decisions
+  ---
+  duration_ms: 15.34515
+  type: 'test'
+  ...
+# Subtest: default rank path uses only existing sources and retains its response contract
+ok 42 - default rank path uses only existing sources and retains its response contract
+  ---
+  duration_ms: 13.022029
+  type: 'test'
+  ...
+# (node:94) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: non-numeric exchange trade IDs cannot produce complete flow from terminal pages
+ok 43 - non-numeric exchange trade IDs cannot produce complete flow from terminal pages
+  ---
+  duration_ms: 15.356765
+  type: 'test'
+  ...
+# Subtest: decimal IDs beyond Number precision remain exact strings; Bybit UUIDs remain supported
+ok 44 - decimal IDs beyond Number precision remain exact strings; Bybit UUIDs remain supported
+  ---
+  duration_ms: 0.399059
+  type: 'test'
+  ...
+# Subtest: finite venue totals that overflow when combined are never published as complete aggregate metrics
+ok 45 - finite venue totals that overflow when combined are never published as complete aggregate metrics
+  ---
+  duration_ms: 16.76525
+  type: 'test'
+  ...
+# Subtest: a full page ending at the final millisecond cannot certify that millisecond after the next request fails
+ok 46 - a full page ending at the final millisecond cannot certify that millisecond after the next request fails
+  ---
+  duration_ms: 38.391658
+  type: 'test'
+  ...
+# Subtest: Kraken requires its numeric string last cursor even on empty and short terminal pages
+ok 47 - Kraken requires its numeric string last cursor even on empty and short terminal pages
+  ---
+  duration_ms: 14.381862
+  type: 'test'
+  ...
+# Subtest: a repeated nonempty short forward page cannot falsely certify the unobserved remainder
+ok 48 - a repeated nonempty short forward page cannot falsely certify the unobserved remainder
+  ---
+  duration_ms: 12.362468
+  type: 'test'
+  ...
+# Subtest: a forward response containing only pre-window trades cannot prove an empty requested window
+ok 49 - a forward response containing only pre-window trades cannot prove an empty requested window
+  ---
+  duration_ms: 1.360905
+  type: 'test'
+  ...
+# (node:108) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: all five exchange schemas normalize to taker buy/sell, including Coinbase inversion
+ok 50 - all five exchange schemas normalize to taker buy/sell, including Coinbase inversion
+  ---
+  duration_ms: 13.310487
+  type: 'test'
+  ...
+# Subtest: malformed fields, prices, side, future timestamps, wrong markets and unsafe IDs are rejected
+ok 51 - malformed fields, prices, side, future timestamps, wrong markets and unsafe IDs are rejected
+  ---
+  duration_ms: 0.653206
+  type: 'test'
+  ...
+# Subtest: window delta, money amounts, volume and minute CVD use explicit window origins
+ok 52 - window delta, money amounts, volume and minute CVD use explicit window origins
+  ---
+  duration_ms: 2.356313
+  type: 'test'
+  ...
+# Subtest: fixed half-open boundaries include start and exclude end and older trades
+ok 53 - fixed half-open boundaries include start and exclude end and older trades
+  ---
+  duration_ms: 2.446243
+  type: 'test'
+  ...
+# Subtest: Binance advances by aggregate ID across 1000 trades in the same millisecond
+ok 54 - Binance advances by aggregate ID across 1000 trades in the same millisecond
+  ---
+  duration_ms: 42.729109
+  type: 'test'
+  ...
+# Subtest: page overlaps deduplicate trade IDs without collapsing same-time trades
+ok 55 - page overlaps deduplicate trade IDs without collapsing same-time trades
+  ---
+  duration_ms: 0.866502
+  type: 'test'
+  ...
+# Subtest: Coinbase uses CB-AFTER and OKX uses after with spot trade ID paging
+ok 56 - Coinbase uses CB-AFTER and OKX uses after with spot trade ID paging
+  ---
+  duration_ms: 2.415289
+  type: 'test'
+  ...
+# Subtest: Kraken preserves nanosecond cursor as a string without Number precision loss
+ok 57 - Kraken preserves nanosecond cursor as a string without Number precision loss
+  ---
+  duration_ms: 10.93121
+  type: 'test'
+  ...
+# Subtest: latest Bybit 60 trades are only a sample, never a complete 15m or 1h window
+ok 58 - latest Bybit 60 trades are only a sample, never a complete 15m or 1h window
+  ---
+  duration_ms: 1.412463
+  type: 'test'
+  ...
+# Subtest: page budget truncation retains observed values and marks coverage incomplete
+ok 59 - page budget truncation retains observed values and marks coverage incomplete
+  ---
+  duration_ms: 10.498477
+  type: 'test'
+  ...
+# Subtest: partial history can prove 15m while 1h remains unknown after a later fetch failure
+ok 60 - partial history can prove 15m while 1h remains unknown after a later fetch failure
+  ---
+  duration_ms: 0.927486
+  type: 'test'
+  ...
+# Subtest: missing/stalled pagination terminates without producing full-window evidence
+ok 61 - missing/stalled pagination terminates without producing full-window evidence
+  ---
+  duration_ms: 0.861064
+  type: 'test'
+  ...
+# Subtest: a successful bounded empty history is true zero, while failed/malformed data are null
+ok 62 - a successful bounded empty history is true zero, while failed/malformed data are null
+  ---
+  duration_ms: 1.335367
+  type: 'test'
+  ...
+# Subtest: conflicting duplicate trade IDs invalidate completeness
+ok 63 - conflicting duplicate trade IDs invalidate completeness
+  ---
+  duration_ms: 0.387665
+  type: 'test'
+  ...
+# Subtest: Bybit collector 15m/1h warmup, gaps and stale snapshots are independently qualified
+ok 64 - Bybit collector 15m/1h warmup, gaps and stale snapshots are independently qualified
+  ---
+  duration_ms: 2.336035
+  type: 'test'
+  ...
+# Subtest: invalid Bybit stored schema is rejected, and a gap never becomes a synthetic zero
+ok 65 - invalid Bybit stored schema is rejected, and a gap never becomes a synthetic zero
+  ---
+  duration_ms: 1.420251
+  type: 'test'
+  ...
+# Subtest: cross-exchange comparison keeps USD/USDT separate and excludes missing/partial venues
+ok 66 - cross-exchange comparison keeps USD/USDT separate and excludes missing/partial venues
+  ---
+  duration_ms: 1.391824
+  type: 'test'
+  ...
+# Subtest: direction conflict and quiet complete windows remain distinct from missing evidence
+ok 67 - direction conflict and quiet complete windows remain distinct from missing evidence
+  ---
+  duration_ms: 1.261363
+  type: 'test'
+  ...
+# Subtest: all five network failures return a usable unavailable report with no false zero or signal
+ok 68 - all five network failures return a usable unavailable report with no false zero or signal
+  ---
+  duration_ms: 2.012094
+  type: 'test'
+  ...
+# Subtest: healthy venues survive one failed venue and service uses one common cutoff
+ok 69 - healthy venues survive one failed venue and service uses one common cutoff
+  ---
+  duration_ms: 1.007896
+  type: 'test'
+  ...
+# Subtest: collector storage failure falls back to explicit recent-trade sample without destroying other venues
+ok 70 - collector storage failure falls back to explicit recent-trade sample without destroying other venues
+  ---
+  duration_ms: 1.293463
+  type: 'test'
+  ...
+# Subtest: service caps environment budgets and stale REST responses cannot enter comparisons
+ok 71 - service caps environment budgets and stale REST responses cannot enter comparisons
+  ---
+  duration_ms: 2.498998
+  type: 'test'
+  ...
+# (node:117) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: success forwards request options and normalizes Coinbase cursor headers
+ok 72 - success forwards request options and normalizes Coinbase cursor headers
+  ---
+  duration_ms: 18.730958
+  type: 'test'
+  ...
+# Subtest: generic Redis REST forwards POST headers/body without exchange error interpretation
+ok 73 - generic Redis REST forwards POST headers/body without exchange error interpretation
+  ---
+  duration_ms: 0.954315
+  type: 'test'
+  ...
+# Subtest: 429 exponential backoff uses four retries, five total attempts
+ok 74 - 429 exponential backoff uses four retries, five total attempts
+  ---
+  duration_ms: 11.599602
+  type: 'test'
+  ...
+# Subtest: exhausted 429 retries throw sanitized error and retain a host cooldown
+ok 75 - exhausted 429 retries throw sanitized error and retain a host cooldown
+  ---
+  duration_ms: 14.977609
+  type: 'test'
+  ...
+# Subtest: Retry-After seconds overrides the shorter exponential delay
+ok 76 - Retry-After seconds overrides the shorter exponential delay
+  ---
+  duration_ms: 5.352107
+  type: 'test'
+  ...
+# Subtest: Retry-After HTTP-date overrides the shorter exponential delay
+ok 77 - Retry-After HTTP-date overrides the shorter exponential delay
+  ---
+  duration_ms: 2.320125
+  type: 'test'
+  ...
+# Subtest: Retry-After beyond deadline fails without an early retry
+ok 78 - Retry-After beyond deadline fails without an early retry
+  ---
+  duration_ms: 0.59602
+  type: 'test'
+  ...
+# Subtest: host cooldown gates other requests queued before the 429 arrived
+ok 79 - host cooldown gates other requests queued before the 429 arrived
+  ---
+  duration_ms: 2.993544
+  type: 'test'
+  ...
+# Subtest: HTTP 200 OKX 50011 is retried with the provider cooldown
+ok 80 - HTTP 200 OKX 50011 is retried with the provider cooldown
+  ---
+  duration_ms: 2.067119
+  type: 'test'
+  ...
+# Subtest: HTTP 200 OKX 50040 is retried with the provider cooldown
+ok 81 - HTTP 200 OKX 50040 is retried with the provider cooldown
+  ---
+  duration_ms: 1.010835
+  type: 'test'
+  ...
+# Subtest: HTTP 200 Bybit 10006 is retried with the provider cooldown
+ok 82 - HTTP 200 Bybit 10006 is retried with the provider cooldown
+  ---
+  duration_ms: 5.251897
+  type: 'test'
+  ...
+# Subtest: HTTP 200 Kraken rate limit is retried with the provider cooldown
+ok 83 - HTTP 200 Kraken rate limit is retried with the provider cooldown
+  ---
+  duration_ms: 2.931556
+  type: 'test'
+  ...
+# Subtest: HTTP 200 Kraken throttle timestamp is retried with the provider cooldown
+ok 84 - HTTP 200 Kraken throttle timestamp is retried with the provider cooldown
+  ---
+  duration_ms: 1.632815
+  type: 'test'
+  ...
+# Subtest: standalone scheduler enforces at most two active and at least 200ms between starts
+ok 85 - standalone scheduler enforces at most two active and at least 200ms between starts
+  ---
+  duration_ms: 4.167957
+  type: 'test'
+  ...
+# Subtest: Kraken start interval is at least 1000ms even with rank's injected scheduler
+ok 86 - Kraken start interval is at least 1000ms even with rank's injected scheduler
+  ---
+  duration_ms: 2.630771
+  type: 'test'
+  ...
+# Subtest: expired queue deadline rejects promptly and the later queue release makes no fetch
+ok 87 - expired queue deadline rejects promptly and the later queue release makes no fetch
+  ---
+  duration_ms: 0.513431
+  type: 'test'
+  ...
+# Subtest: deadline already reached prevents scheduling and fetching
+ok 88 - deadline already reached prevents scheduling and fetching
+  ---
+  duration_ms: 0.136689
+  type: 'test'
+  ...
+# Subtest: fetch timeout aborts an uncooperative operation without hanging
+ok 89 - fetch timeout aborts an uncooperative operation without hanging
+  ---
+  duration_ms: 0.503591
+  type: 'test'
+  ...
+# Subtest: body timeout aborts an uncooperative operation without hanging
+ok 90 - body timeout aborts an uncooperative operation without hanging
+  ---
+  duration_ms: 8.498954
+  type: 'test'
+  ...
+# Subtest: absolute deadline bounds a stalled body before the longer request timeout
+ok 91 - absolute deadline bounds a stalled body before the longer request timeout
+  ---
+  duration_ms: 0.544233
+  type: 'test'
+  ...
+# Subtest: 429 error bodies are not read and cannot delay recovery
+ok 92 - 429 error bodies are not read and cannot delay recovery
+  ---
+  duration_ms: 0.548665
+  type: 'test'
+  ...
+# Subtest: HTTP 418 is not automatically retried
+ok 93 - HTTP 418 is not automatically retried
+  ---
+  duration_ms: 0.310456
+  type: 'test'
+  ...
+# Subtest: HTTP 403 is not automatically retried
+ok 94 - HTTP 403 is not automatically retried
+  ---
+  duration_ms: 0.212084
+  type: 'test'
+  ...
+# Subtest: HTTP 500 is not automatically retried
+ok 95 - HTTP 500 is not automatically retried
+  ---
+  duration_ms: 0.261914
+  type: 'test'
+  ...
+# Subtest: Bybit 403 is not retried and blocks its host for at least ten minutes
+ok 96 - Bybit 403 is not retried and blocks its host for at least ten minutes
+  ---
+  duration_ms: 0.597392
+  type: 'test'
+  ...
+# Subtest: Binance negative error produces a sanitized API_ERROR
+ok 97 - Binance negative error produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.360783
+  type: 'test'
+  ...
+# Subtest: Coinbase message produces a sanitized API_ERROR
+ok 98 - Coinbase message produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.169764
+  type: 'test'
+  ...
+# Subtest: OKX nonzero code produces a sanitized API_ERROR
+ok 99 - OKX nonzero code produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.448317
+  type: 'test'
+  ...
+# Subtest: Bybit nonzero retCode produces a sanitized API_ERROR
+ok 100 - Bybit nonzero retCode produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.216229
+  type: 'test'
+  ...
+# Subtest: Kraken error list produces a sanitized API_ERROR
+ok 101 - Kraken error list produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.165302
+  type: 'test'
+  ...
+# Subtest: invalid JSON, scalar JSON and network failures are distinct and sanitized
+ok 102 - invalid JSON, scalar JSON and network failures are distinct and sanitized
+  ---
+  duration_ms: 0.959756
+  type: 'test'
+  ...
+# Subtest: maxRetries may reduce but cannot exceed the four-retry cap
+ok 103 - maxRetries may reduce but cannot exceed the four-retry cap
+  ---
+  duration_ms: 4.800906
+  type: 'test'
+  ...
+# Subtest: large finite queue deadlines are not shortened by the native timer limit
+ok 104 - large finite queue deadlines are not shortened by the native timer limit
+  ---
+  duration_ms: 1.795726
+  type: 'test'
+  ...
+# Subtest: unexpected scheduler errors do not expose raw messages
+ok 105 - unexpected scheduler errors do not expose raw messages
+  ---
+  duration_ms: 0.284297
+  type: 'test'
+  ...
+# Subtest: unexpected headers errors do not expose raw messages
+ok 106 - unexpected headers errors do not expose raw messages
+  ---
+  duration_ms: 0.192439
+  type: 'test'
+  ...
+# (node:129) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"event":"persistence_degraded","reason":"redis_quota_exhausted","mode":"watchrank","coinCount":18,"quotaCircuitOpen":true,"error":"Error: Redis 400: {\\"error\\":\\"ERR max requests limit exceeded. Limit: 500000, Usage: 500000.\\"}"}
+# {"event":"persistence_degraded","reason":"redis_quota_exhausted","mode":"watchrank","coinCount":18,"quotaCircuitOpen":true,"error":"Error: Redis request skipped during quota cooldown: max requests limit exceeded"}
+# {"event":"persistence_degraded","reason":"redis_quota_exhausted","mode":"persistence","coinCount":5,"quotaCircuitOpen":true,"error":"Error: Redis request skipped during quota cooldown: max requests limit exceeded"}
+# {"event":"snapshot_skipped","reason":"redis_quota_exhausted","retryable":false,"error":"Error: Redis 400: {\\"error\\":\\"ERR max requests limit exceeded. Limit: 500000, Usage: 500000.\\"}"}
+# Subtest: daytrade efficiency invariants
+ok 107 - daytrade efficiency invariants
+  ---
+  duration_ms: 10601.961851
+  type: 'test'
+  ...
+# (node:132) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: groups split fills into one explicit campaign and computes actual costs once
+ok 108 - groups split fills into one explicit campaign and computes actual costs once
+  ---
+  duration_ms: 4.686651
+  type: 'test'
+  ...
+# Subtest: does not reuse displayed fill PnL or subtract its embedded entry fee again
+ok 109 - does not reuse displayed fill PnL or subtract its embedded entry fee again
+  ---
+  duration_ms: 0.507054
+  type: 'test'
+  ...
+# Subtest: preserves the explicit strategy horizon instead of inferring it from hold time
+ok 110 - preserves the explicit strategy horizon instead of inferring it from hold time
+  ---
+  duration_ms: 0.499254
+  type: 'test'
+  ...
+# Subtest: keeps unknown funding and order state incomplete instead of assuming zero or canceled
+ok 111 - keeps unknown funding and order state incomplete instead of assuming zero or canceled
+  ---
+  duration_ms: 0.785298
+  type: 'test'
+  ...
+# Subtest: rejects duplicate fills, over-closes, and entry fills after closing begins
+ok 112 - rejects duplicate fills, over-closes, and entry fills after closing begins
+  ---
+  duration_ms: 0.934336
+  type: 'test'
+  ...
+# Subtest: keeps the reported NEAR ladder unknown when order quantities and stop coverage are unverified
+ok 113 - keeps the reported NEAR ladder unknown when order quantities and stop coverage are unverified
+  ---
+  duration_ms: 2.956008
+  type: 'test'
+  ...
+# Subtest: separates a complete ladder margin cap from stop-loss risk and detects post-stop re-entry
+ok 114 - separates a complete ladder margin cap from stop-loss risk and detects post-stop re-entry
+  ---
+  duration_ms: 0.566307
+  type: 'test'
+  ...
+# Subtest: does not publish max loss when the stop cannot cover the complete ladder
+ok 115 - does not publish max loss when the stop cannot cover the complete ladder
+  ---
+  duration_ms: 0.332113
+  type: 'test'
+  ...
+# Subtest: library handler is POST-only and the existing decision endpoint exposes an opt-in mode
+ok 116 - library handler is POST-only and the existing decision endpoint exposes an opt-in mode
+  ---
+  duration_ms: 1.29393
+  type: 'test'
+  ...
+1..116
+# tests 121
+# suites 0
+# pass 121
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11860.152176

@@ -2517,6 +2517,36 @@ marketSnapshot: {
   };
 }
 
+// BEGIN BTC SPOT ANALYTICS
+let btcSpotServicePromise;
+
+async function getBtcSpotMarket() {
+  if (!btcSpotServicePromise) {
+    btcSpotServicePromise = Promise.all([
+      import("../lib/spot-flow.js"),
+      import("../lib/spot-transport.js"),
+      import("../lib/bybit-spot.js"),
+    ]).then(([flow, transport, bybit]) => flow.createSpotService({
+      request: transport.createSpotTransport({
+        schedule: scheduleApiRequest,
+        timeoutMs: API_TIMEOUT_MS,
+        maxRetries: MAX_429_RETRIES,
+        retryBaseMs: RETRY_BASE_MS,
+      }),
+      readBybitHistory: bybit.readBybitSnapshot,
+      budgetMs: process.env.BTC_SPOT_BUDGET_MS,
+      maxPages: process.env.BTC_SPOT_MAX_PAGES,
+    })).catch(error => {
+      btcSpotServicePromise = null;
+      throw error;
+    });
+  }
+  return getCachedValue("btc-spot-v1", async () => {
+    const service = await btcSpotServicePromise;
+    return service.report();
+  });
+}
+// END BTC SPOT ANALYTICS
 export default async function handler(
   req,
   res
@@ -2533,6 +2563,26 @@ export default async function handler(
   const mode =
     url.searchParams.get("mode");
 
+// BEGIN BTC SPOT ANALYTICS
+  if (mode === "spot") {
+    try {
+      const report = await getBtcSpotMarket();
+      return res.status(200).json({
+        ...report,
+        servedAtMs: Date.now(),
+        cacheAgeMs: Math.max(0, Date.now() - report.generatedAtMs),
+      });
+    } catch {
+      return res.status(500).json({
+        ok: false,
+        error: "SPOT_ANALYTICS_UNAVAILABLE",
+        analysisOnly: true,
+        appliedToTrading: false,
+        generatedAtMs: Date.now(),
+      });
+    }
+  }
+// END BTC SPOT ANALYTICS
   if (mode === "universe") {
     try {
       const universe =

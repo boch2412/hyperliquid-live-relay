@@ -18,3 +18,14 @@ Native closed-candle EMA20/50 analytics for 4h/1h/15m/5m are exposed by
 `/api/signal`, forwarded by `/api/intel`, and validated by `/api/rank`.
 See [EMA analysis specification](docs/ema-analysis.md) for calculation rules,
 UNKNOWN handling, strategy compatibility, rate limits, and regression tests.
+
+## BTC spot flow (observation only)
+
+- `GET /api/rank?mode=spot`: five-exchange spot delta, CVD, 15m/1h volume and agreement.
+- `npm run spot:check`: read-only collection check; add `-- --probe` for single-record connectivity probes.
+- `npm run spot:bybit`: persistent Bybit public-trades collector (uses the existing Redis REST settings).
+- [Japanese usage and data-quality reference](docs/btc-spot-flow.md)
+- [Development verification results](docs/btc-spot-verification.md)
+- [EMA integration and release verification](docs/btc-spot-release-2026-12-05.md)
+
+Existing EMA analytics, ranking criteria and trading gates are preserved.
