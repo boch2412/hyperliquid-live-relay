@@ -1,0 +1,1245 @@
+{
+  "sourceDatasetSha256": "9af3c859bdab7bda4dc8a81faee2b003ac60db1ff0185989619146b77a74d9c1",
+  "explanation": "Exact buildSetupAnalysis evidence at each earliest union price event; replay outcome rules unchanged.",
+  "events": [
+    {
+      "phase": "training",
+      "coin": "SOL",
+      "asOf": 1796062500000,
+      "direction": "SHORT",
+      "reports": [
+        {
+          "candidateId": "baseline",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 8966.65,
+              "baselineMean": 23876.331000000002,
+              "baselineMedian": 21913.989999999998,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.37554555597340306,
+              "medianRatio": 0.4091746870378238
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 2273.07,
+              "baselineMean": 6719.532499999999,
+              "baselineMedian": 5692.715,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.33827799776249323,
+              "medianRatio": 0.39929453696522665
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9000000000000209,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7739726027397187,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "touch_0_15",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 8966.65,
+              "baselineMean": 23876.331000000002,
+              "baselineMedian": 21913.989999999998,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.37554555597340306,
+              "medianRatio": 0.4091746870378238
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 2273.07,
+              "baselineMean": 6719.532499999999,
+              "baselineMedian": 5692.715,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.33827799776249323,
+              "medianRatio": 0.39929453696522665
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9000000000000209,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7739726027397187,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "touch_0_35",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 8966.65,
+              "baselineMean": 23876.331000000002,
+              "baselineMedian": 21913.989999999998,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.37554555597340306,
+              "medianRatio": 0.4091746870378238
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 2273.07,
+              "baselineMean": 6719.532499999999,
+              "baselineMedian": 5692.715,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.33827799776249323,
+              "medianRatio": 0.39929453696522665
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9000000000000209,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7739726027397187,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "distance_0_75",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 8966.65,
+              "baselineMean": 23876.331000000002,
+              "baselineMedian": 21913.989999999998,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.37554555597340306,
+              "medianRatio": 0.4091746870378238
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 2273.07,
+              "baselineMean": 6719.532499999999,
+              "baselineMedian": 5692.715,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.33827799776249323,
+              "medianRatio": 0.39929453696522665
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9000000000000209,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7739726027397187,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "distance_1_25",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 8966.65,
+              "baselineMean": 23876.331000000002,
+              "baselineMedian": 21913.989999999998,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.37554555597340306,
+              "medianRatio": 0.4091746870378238
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 2273.07,
+              "baselineMean": 6719.532499999999,
+              "baselineMedian": 5692.715,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.33827799776249323,
+              "medianRatio": 0.39929453696522665
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9000000000000209,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7739726027397187,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_15m_1_25",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 8966.65,
+              "baselineMean": 23876.331000000002,
+              "baselineMedian": 21913.989999999998,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.37554555597340306,
+              "medianRatio": 0.4091746870378238
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 2273.07,
+              "baselineMean": 6719.532499999999,
+              "baselineMedian": 5692.715,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.33827799776249323,
+              "medianRatio": 0.39929453696522665
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9000000000000209,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7739726027397187,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_15m_1_75",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 8966.65,
+              "baselineMean": 23876.331000000002,
+              "baselineMedian": 21913.989999999998,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.37554555597340306,
+              "medianRatio": 0.4091746870378238
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 2273.07,
+              "baselineMean": 6719.532499999999,
+              "baselineMedian": 5692.715,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.33827799776249323,
+              "medianRatio": 0.39929453696522665
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9000000000000209,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7739726027397187,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_5m_1_0",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 8966.65,
+              "baselineMean": 23876.331000000002,
+              "baselineMedian": 21913.989999999998,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.37554555597340306,
+              "medianRatio": 0.4091746870378238
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 2273.07,
+              "baselineMean": 6719.532499999999,
+              "baselineMedian": 5692.715,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.33827799776249323,
+              "medianRatio": 0.39929453696522665
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9000000000000209,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7739726027397187,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_5m_1_4",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 8966.65,
+              "baselineMean": 23876.331000000002,
+              "baselineMedian": 21913.989999999998,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.37554555597340306,
+              "medianRatio": 0.4091746870378238
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 2273.07,
+              "baselineMean": 6719.532499999999,
+              "baselineMedian": 5692.715,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796062499999,
+              "meanRatio": 0.33827799776249323,
+              "medianRatio": 0.39929453696522665
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9000000000000209,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7739726027397187,
+              "confirmed": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "training",
+      "coin": "NEAR",
+      "asOf": 1796067000000,
+      "direction": "SHORT",
+      "reports": [
+        {
+          "candidateId": "baseline",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 81680.7,
+              "baselineMean": 156009.745,
+              "baselineMedian": 104223.05,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.5235615249547392,
+              "medianRatio": 0.7837105131734294
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 14639.3,
+              "baselineMean": 18731.654999999995,
+              "baselineMedian": 15341.15,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.7815273129896959,
+              "medianRatio": 0.9542504962144298
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9234972677595712,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7543859649123094,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "touch_0_15",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 81680.7,
+              "baselineMean": 156009.745,
+              "baselineMedian": 104223.05,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.5235615249547392,
+              "medianRatio": 0.7837105131734294
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 14639.3,
+              "baselineMean": 18731.654999999995,
+              "baselineMedian": 15341.15,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.7815273129896959,
+              "medianRatio": 0.9542504962144298
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9234972677595712,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7543859649123094,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "touch_0_35",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 81680.7,
+              "baselineMean": 156009.745,
+              "baselineMedian": 104223.05,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.5235615249547392,
+              "medianRatio": 0.7837105131734294
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 14639.3,
+              "baselineMean": 18731.654999999995,
+              "baselineMedian": 15341.15,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.7815273129896959,
+              "medianRatio": 0.9542504962144298
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9234972677595712,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7543859649123094,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "distance_0_75",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 81680.7,
+              "baselineMean": 156009.745,
+              "baselineMedian": 104223.05,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.5235615249547392,
+              "medianRatio": 0.7837105131734294
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 14639.3,
+              "baselineMean": 18731.654999999995,
+              "baselineMedian": 15341.15,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.7815273129896959,
+              "medianRatio": 0.9542504962144298
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9234972677595712,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7543859649123094,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "distance_1_25",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 81680.7,
+              "baselineMean": 156009.745,
+              "baselineMedian": 104223.05,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.5235615249547392,
+              "medianRatio": 0.7837105131734294
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 14639.3,
+              "baselineMean": 18731.654999999995,
+              "baselineMedian": 15341.15,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.7815273129896959,
+              "medianRatio": 0.9542504962144298
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9234972677595712,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7543859649123094,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_15m_1_25",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 81680.7,
+              "baselineMean": 156009.745,
+              "baselineMedian": 104223.05,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.5235615249547392,
+              "medianRatio": 0.7837105131734294
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 14639.3,
+              "baselineMean": 18731.654999999995,
+              "baselineMedian": 15341.15,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.7815273129896959,
+              "medianRatio": 0.9542504962144298
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9234972677595712,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7543859649123094,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_15m_1_75",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 81680.7,
+              "baselineMean": 156009.745,
+              "baselineMedian": 104223.05,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.5235615249547392,
+              "medianRatio": 0.7837105131734294
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 14639.3,
+              "baselineMean": 18731.654999999995,
+              "baselineMedian": 15341.15,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.7815273129896959,
+              "medianRatio": 0.9542504962144298
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9234972677595712,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7543859649123094,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_5m_1_0",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 81680.7,
+              "baselineMean": 156009.745,
+              "baselineMedian": 104223.05,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.5235615249547392,
+              "medianRatio": 0.7837105131734294
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 14639.3,
+              "baselineMean": 18731.654999999995,
+              "baselineMedian": 15341.15,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.7815273129896959,
+              "medianRatio": 0.9542504962144298
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9234972677595712,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7543859649123094,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_5m_1_4",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 81680.7,
+              "baselineMean": 156009.745,
+              "baselineMedian": 104223.05,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.5235615249547392,
+              "medianRatio": 0.7837105131734294
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 14639.3,
+              "baselineMean": 18731.654999999995,
+              "baselineMedian": 15341.15,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796066999999,
+              "meanRatio": 0.7815273129896959,
+              "medianRatio": 0.9542504962144298
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9234972677595712,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.7543859649123094,
+              "confirmed": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "holdout",
+      "coin": "SUI",
+      "asOf": 1796266800000,
+      "direction": "SHORT",
+      "reports": [
+        {
+          "candidateId": "baseline",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 20511.4,
+              "baselineMean": 148217.87,
+              "baselineMedian": 128261.95,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.1383868220478408,
+              "medianRatio": 0.1599180427242842
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 12247.3,
+              "baselineMean": 26501.280000000002,
+              "baselineMedian": 7947.25,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.46213994191978647,
+              "medianRatio": 1.5410739564000124
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.98843930635837,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9629629629629287,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "touch_0_15",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 20511.4,
+              "baselineMean": 148217.87,
+              "baselineMedian": 128261.95,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.1383868220478408,
+              "medianRatio": 0.1599180427242842
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 12247.3,
+              "baselineMean": 26501.280000000002,
+              "baselineMedian": 7947.25,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.46213994191978647,
+              "medianRatio": 1.5410739564000124
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.98843930635837,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9629629629629287,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "touch_0_35",
+          "priceStatus": "FAIL",
+          "priceReason": "awaiting_distinct_confirmation",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 20511.4,
+              "baselineMean": 148217.87,
+              "baselineMedian": 128261.95,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.1383868220478408,
+              "medianRatio": 0.1599180427242842
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 12247.3,
+              "baselineMean": 26501.280000000002,
+              "baselineMedian": 7947.25,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.46213994191978647,
+              "medianRatio": 1.5410739564000124
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.98843930635837,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9629629629629287,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "distance_0_75",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 20511.4,
+              "baselineMean": 148217.87,
+              "baselineMedian": 128261.95,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.1383868220478408,
+              "medianRatio": 0.1599180427242842
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 12247.3,
+              "baselineMean": 26501.280000000002,
+              "baselineMedian": 7947.25,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.46213994191978647,
+              "medianRatio": 1.5410739564000124
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.98843930635837,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9629629629629287,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "distance_1_25",
+          "priceStatus": "PASS",
+          "priceReason": null,
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 20511.4,
+              "baselineMean": 148217.87,
+              "baselineMedian": 128261.95,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.1383868220478408,
+              "medianRatio": 0.1599180427242842
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 12247.3,
+              "baselineMean": 26501.280000000002,
+              "baselineMedian": 7947.25,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.46213994191978647,
+              "medianRatio": 1.5410739564000124
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.98843930635837,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9629629629629287,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_15m_1_25",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 20511.4,
+              "baselineMean": 148217.87,
+              "baselineMedian": 128261.95,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.1383868220478408,
+              "medianRatio": 0.1599180427242842
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 12247.3,
+              "baselineMean": 26501.280000000002,
+              "baselineMedian": 7947.25,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.46213994191978647,
+              "medianRatio": 1.5410739564000124
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.98843930635837,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9629629629629287,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_15m_1_75",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 20511.4,
+              "baselineMean": 148217.87,
+              "baselineMedian": 128261.95,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.1383868220478408,
+              "medianRatio": 0.1599180427242842
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 12247.3,
+              "baselineMean": 26501.280000000002,
+              "baselineMedian": 7947.25,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.46213994191978647,
+              "medianRatio": 1.5410739564000124
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.98843930635837,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9629629629629287,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_5m_1_0",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 20511.4,
+              "baselineMean": 148217.87,
+              "baselineMedian": 128261.95,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.1383868220478408,
+              "medianRatio": 0.1599180427242842
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 12247.3,
+              "baselineMean": 26501.280000000002,
+              "baselineMedian": 7947.25,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.46213994191978647,
+              "medianRatio": 1.5410739564000124
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.98843930635837,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9629629629629287,
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "candidateId": "volume_5m_1_4",
+          "priceStatus": "FAIL",
+          "priceReason": "confirmation_extended",
+          "volumeStatus": "FAIL",
+          "volumeReason": "volume_not_expanded",
+          "metrics": {
+            "m15": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 20511.4,
+              "baselineMean": 148217.87,
+              "baselineMedian": 128261.95,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.1383868220478408,
+              "medianRatio": 0.1599180427242842
+            },
+            "m5": {
+              "status": "READY",
+              "reason": null,
+              "reasons": [],
+              "lastVolume": 12247.3,
+              "baselineMean": 26501.280000000002,
+              "baselineMedian": 7947.25,
+              "positiveBaselineBars": 20,
+              "baselineBars": 20,
+              "lastCloseTime": 1796266799999,
+              "meanRatio": 0.46213994191978647,
+              "medianRatio": 1.5410739564000124
+            },
+            "m15Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.98843930635837,
+              "confirmed": true
+            },
+            "m5Shape": {
+              "directionalBody": true,
+              "closeLocation": 0.9629629629629287,
+              "confirmed": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

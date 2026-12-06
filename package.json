@@ -7,7 +7,9 @@
     "test": "node --test tests/*.test.mjs",
     "spot:check": "node scripts/check-btc-spot.mjs",
     "spot:verify": "node scripts/verify-btc-spot.mjs",
-    "spot:bybit": "node scripts/collect-bybit-spot.mjs"
+    "spot:bybit": "node scripts/collect-bybit-spot.mjs",
+    "setup:collect": "node scripts/collect-setup-history.mjs",
+    "setup:validate": "node scripts/validate-setup-history.mjs"
   },
   "engines": {
     "node": "22.x"

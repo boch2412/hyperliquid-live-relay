@@ -13,6 +13,17 @@
 [api/signal.js](../api/signal.js)、伝搬は [api/intel.js](../api/intel.js)、
 消費時の再検証は [api/rank.js](../api/rank.js) を参照する。
 
+### 実相場の時系列検証（2026年12月6日）
+
+公式ネイティブ確定足によるBTC・SUI・SOL・HYPE・NEARの
+[取得済みデータの検証結果](setup-validation-2026-12-06.md) と
+[評価仕様・再現手順](setup-validation.md) を追加した。
+`buildSetupAnalysis(candlesByInterval, context, policyOverrides)` の第3引数で
+研究用に4つの候補閾値を比較できる。第3引数の省略時は従来と同じ出力・固定値を維持する。
+本番の `api/signal.js` は第3引数を渡さず、クエリや環境変数から候補値を渡す経路もない。
+研究用の候補レポートも `analysisOnly: true`・`appliedToTrading: false` のまま。
+検証結果は読み取り専用の `/api/setup-validation?view=ja` で確認できる。
+
 ## 1. 承認と判定の境界
 
 すべての分析レポートは以下を明示する。
