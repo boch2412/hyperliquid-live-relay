@@ -2707,6 +2707,18 @@ export default async function handler(
   if (mode === "spot") {
     try {
       const report = await getBtcSpotMarket();
+// BEGIN BTC SPOT STRICT VERIFICATION
+      if (url.searchParams.get("verify") === "strict") {
+        // Independent checks reuse this exact cached observation. No new upstream requests.
+        const { verifySpotReport, formatSpotVerificationJapanese } = await import("../lib/spot-verification.js");
+        const verification = verifySpotReport(report, { nowMs: Date.now() });
+        if (url.searchParams.get("format") === "ja") {
+          res.setHeader("Content-Type", "text/plain; charset=utf-8");
+          return res.status(200).send(formatSpotVerificationJapanese(verification));
+        }
+        return res.status(200).json(verification);
+      }
+// END BTC SPOT STRICT VERIFICATION
       return res.status(200).json({
         ...report,
         servedAtMs: Date.now(),

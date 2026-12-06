@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 function response(body) { return new Response(JSON.stringify(body), { status: 200, headers: { "cb-after": "1" } }); }
 function makeRes() {
   return { code: null, body: null, headers: {}, setHeader(k, v) { this.headers[k] = v; },
-    status(code) { this.code = code; return this; }, json(body) { this.body = body; return this; } };
+    status(code) { this.code = code; return this; }, json(body) { this.body = body; return this; },
+    send(body) { this.body = body; return this; } };
 }
 const aliases = ["STORAGE_REDIS_REST", "UPSTASH_REDIS_REST", "KV_REST_API", "STORAGE_KV_REST_API", "REDIS_REST",
   "STORAGE", "STORAGE_REST_API", "STORAGE_UPSTASH_REDIS_REST"];
@@ -72,5 +73,27 @@ test("mode=spot survives simultaneous upstream failures and exposes UNKNOWN with
     assert.equal(res.body.external_market_filter.status, "UNKNOWN");
     assert.ok(res.body.exchanges.every(e => e.windows.h1.cvd === null));
     assert.ok(!JSON.stringify(res.body).includes("private diagnostic"));
+  } finally { globalThis.fetch = original; restoreStorage(); }
+});
+
+test("strict JSON and Japanese endpoints reuse the same eight-second observation without extra API work", async () => {
+  const original = globalThis.fetch;
+  const restoreStorage = isolateStorage();
+  let calls = 0;
+  globalThis.fetch = async () => { calls += 1; throw new Error("sensitive upstream detail"); };
+  try {
+    const { default: handler } = await import(`../api/rank.js?strict-spot=${Date.now()}`);
+    const raw = makeRes(), strict = makeRes(), japanese = makeRes();
+    await handler({ url: "/api/rank?mode=spot" }, raw);
+    await handler({ url: "/api/rank?mode=spot&verify=strict" }, strict);
+    await handler({ url: "/api/rank?mode=spot&verify=strict&format=ja" }, japanese);
+    assert.equal(raw.code, 200); assert.equal(raw.body.status, "UNAVAILABLE");
+    assert.equal(strict.code, 200); assert.equal(strict.body.status, "UNKNOWN");
+    assert.equal(strict.body.exitCode, 2); assert.equal(strict.body.summary.completeWindows, 0);
+    assert.equal(strict.body.reportGeneratedAtMs, raw.body.generatedAtMs);
+    assert.equal(japanese.code, 200); assert.match(japanese.headers["Content-Type"], /text\/plain; charset=utf-8/);
+    assert.match(japanese.body, /UNKNOWN/); assert.match(japanese.body, /Bybit/);
+    assert.equal(japanese.headers["Cache-Control"], "no-store");
+    assert.equal(calls, 5); assert.ok(!japanese.body.includes("sensitive upstream"));
   } finally { globalThis.fetch = original; restoreStorage(); }
 });

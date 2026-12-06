@@ -3,6 +3,7 @@
 import { createSpotTransport } from "../lib/spot-transport.js";
 import { createSpotService, normalizeSpotTrade } from "../lib/spot-flow.js";
 import { readBybitSnapshot } from "../lib/bybit-spot.js";
+import { verifySpotReport } from "../lib/spot-verification.js";
 
 const probe = process.argv.includes("--probe");
 const request = createSpotTransport({ timeoutMs: 8000, ...(probe ? { maxRetries: 0 } : {}) });
@@ -37,8 +38,9 @@ try {
     const service = createSpotService({ request, readBybitHistory: readBybitSnapshot,
       budgetMs: process.env.BTC_SPOT_BUDGET_MS, maxPages: process.env.BTC_SPOT_MAX_PAGES });
     const report = await service.report();
-    console.log(JSON.stringify(report, null, 2));
-    if (report.status === "UNAVAILABLE") process.exitCode = 2;
+    const verification = verifySpotReport(report, { nowMs: Date.now() });
+    console.log(JSON.stringify({ ...report, verification }, null, 2));
+    process.exitCode = verification.exitCode;
   }
 } catch (error) {
   console.log(JSON.stringify({ ok: false, code: error.code ?? "SPOT_CHECK_FAILED" }));

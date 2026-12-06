@@ -1,0 +1,20 @@
+{
+  "url": "https://hyperliquid-live-relay.vercel.app/api/rank?mode=spot",
+  "observed_at_utc": "2026-12-06T05:51:09.871923+00:00",
+  "http_status": 200,
+  "headers": {
+    "age": "0",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sun, 06 Dec 2026 05:51:09 GMT",
+    "etag": "W/\"307a-9XlVYGRejYTM3siODljvO7MHO4E\"",
+    "server": "envoy",
+    "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+    "x-vercel-cache": "MISS",
+    "x-vercel-id": "sfo1::iad1::sxddp-1796536249587-e38bd226f82f",
+    "content-length": "12410",
+    "x-envoy-upstream-service-time": "20306",
+    "connection": "close"
+  },
+  "byte_length": 12410
+}

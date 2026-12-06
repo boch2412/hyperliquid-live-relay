@@ -1,0 +1,1842 @@
+TAP version 13
+# Subtest: API and command wrappers export the same canonical daemon implementations
+ok 1 - API and command wrappers export the same canonical daemon implementations
+  ---
+  duration_ms: 3.76426
+  type: 'test'
+  ...
+# Subtest: isolated Docker context resolves all imports and retains the root command failure contract
+ok 2 - isolated Docker context resolves all imports and retains the root command failure contract
+  ---
+  duration_ms: 394.648823
+  type: 'test'
+  ...
+# Subtest: daemon manifest selects only the isolated worker in the existing region
+ok 3 - daemon manifest selects only the isolated worker in the existing region
+  ---
+  duration_ms: 9.085808
+  type: 'test'
+  ...
+# Subtest: Bybit taker buy/sell normalization uses every trade ID, including repeated seq
+ok 4 - Bybit taker buy/sell normalization uses every trade ID, including repeated seq
+  ---
+  duration_ms: 2.332211
+  type: 'test'
+  ...
+# Subtest: a trade snapshot without acknowledged coverage cannot make complete 15m or 1h totals
+ok 5 - a trade snapshot without acknowledged coverage cannot make complete 15m or 1h totals
+  ---
+  duration_ms: 0.367532
+  type: 'test'
+  ...
+# Subtest: warmup completes 15m before 1h, and never completes the initial partial minute
+ok 6 - warmup completes 15m before 1h, and never completes the initial partial minute
+  ---
+  duration_ms: 3.337029
+  type: 'test'
+  ...
+# Subtest: a continuous quiet hour needs an event-time watermark before zero-volume minutes are complete
+ok 7 - a continuous quiet hour needs an event-time watermark before zero-volume minutes are complete
+  ---
+  duration_ms: 0.737357
+  type: 'test'
+  ...
+# Subtest: coverage stops at last received heartbeat, not at wall clock or an outgoing ping
+ok 8 - coverage stops at last received heartbeat, not at wall clock or an outgoing ping
+  ---
+  duration_ms: 0.261813
+  type: 'test'
+  ...
+# Subtest: disconnect and reconnect leave affected minute incomplete while preserving sound history
+ok 9 - disconnect and reconnect leave affected minute incomplete while preserving sound history
+  ---
+  duration_ms: 0.393812
+  type: 'test'
+  ...
+# Subtest: stale stream goes disconnected and cannot manufacture later zero-volume buckets
+ok 10 - stale stream goes disconnected and cannot manufacture later zero-volume buckets
+  ---
+  duration_ms: 0.374322
+  type: 'test'
+  ...
+# Subtest: invalid trade invalidates its minute but retains valid observations and adjacent minutes
+ok 11 - invalid trade invalidates its minute but retains valid observations and adjacent minutes
+  ---
+  duration_ms: 0.274582
+  type: 'test'
+  ...
+# Subtest: a delayed new trade retains observed volume but invalidates its previously covered minute
+ok 12 - a delayed new trade retains observed volume but invalidates its previously covered minute
+  ---
+  duration_ms: 0.288713
+  type: 'test'
+  ...
+# Subtest: malformed JSON and missing event times invalidate retained history without throwing
+ok 13 - malformed JSON and missing event times invalidate retained history without throwing
+  ---
+  duration_ms: 1.754543
+  type: 'test'
+  ...
+# Subtest: conflicting duplicate IDs invalidate both affected minutes and never double count
+ok 14 - conflicting duplicate IDs invalidate both affected minutes and never double count
+  ---
+  duration_ms: 0.275744
+  type: 'test'
+  ...
+# Subtest: bounded ID storage fails incomplete on overflow instead of recounting duplicates
+ok 15 - bounded ID storage fails incomplete on overflow instead of recounting duplicates
+  ---
+  duration_ms: 1.637218
+  type: 'test'
+  ...
+# Subtest: invalid sides, future timestamps and wrong symbols never become signed volume
+ok 16 - invalid sides, future timestamps and wrong symbols never become signed volume
+  ---
+  duration_ms: 0.351998
+  type: 'test'
+  ...
+# Subtest: storage is optional and accepts existing matching URL/token aliases
+ok 17 - storage is optional and accepts existing matching URL/token aliases
+  ---
+  duration_ms: 0.762895
+  type: 'test'
+  ...
+# Subtest: snapshot read carries deadline, validates schema and permits root to inspect stale data
+ok 18 - snapshot read carries deadline, validates schema and permits root to inspect stale data
+  ---
+  duration_ms: 0.656465
+  type: 'test'
+  ...
+# Subtest: storage outages, HTTP 200 errors and malformed snapshots fail with sanitized errors
+ok 19 - storage outages, HTTP 200 errors and malformed snapshots fail with sanitized errors
+  ---
+  duration_ms: 0.769936
+  type: 'test'
+  ...
+# Subtest: snapshot schema rejects missing minutes, negative amounts and inconsistent zero volume
+ok 20 - snapshot schema rejects missing minutes, negative amounts and inconsistent zero volume
+  ---
+  duration_ms: 0.555764
+  type: 'test'
+  ...
+# Subtest: worker snapshot SET uses expiring key and rejects storage failure
+ok 21 - worker snapshot SET uses expiring key and rejects storage failure
+  ---
+  duration_ms: 0.862855
+  type: 'test'
+  ...
+# Subtest: persistent worker subscribes only to BTC spot and publishes disconnected state on graceful stop
+ok 22 - persistent worker subscribes only to BTC spot and publishes disconnected state on graceful stop
+  ---
+  duration_ms: 2.017047
+  type: 'test'
+  ...
+# Subtest: native requests cover exactly 250 fully completed candles for all four intervals
+ok 23 - native requests cover exactly 250 fully completed candles for all four intervals
+  ---
+  duration_ms: 1.670998
+  type: 'test'
+  ...
+# Subtest: the exact closing boundary changes eligibility, while boundary minus one millisecond does not
+ok 24 - the exact closing boundary changes eligibility, while boundary minus one millisecond does not
+  ---
+  duration_ms: 11.211147
+  type: 'test'
+  ...
+# Subtest: arithmetic rising and falling vectors have independently known EMA and slope values
+ok 25 - arithmetic rising and falling vectors have independently known EMA and slope values
+  ---
+  duration_ms: 4.160265
+  type: 'test'
+  ...
+# Subtest: SMA seed and recursive weighting match an independent closed-form sum on a nonlinear vector
+ok 26 - SMA seed and recursive weighting match an independent closed-form sum on a nonlinear vector
+  ---
+  duration_ms: 0.877948
+  type: 'test'
+  ...
+# Subtest: a final price jump contributes exactly alpha and the previous EMA remains unchanged
+ok 27 - a final price jump contributes exactly alpha and the previous EMA remains unchanged
+  ---
+  duration_ms: 0.533641
+  type: 'test'
+  ...
+# Subtest: flat and mixed EMA ordering/slopes are NEUTRAL without missing-data status
+ok 28 - flat and mixed EMA ordering/slopes are NEUTRAL without missing-data status
+  ---
+  duration_ms: 0.800412
+  type: 'test'
+  ...
+# Subtest: in-progress, future, and older-than-window candles cannot affect any metric
+ok 29 - in-progress, future, and older-than-window candles cannot affect any metric
+  ---
+  duration_ms: 5.295228
+  type: 'test'
+  ...
+# Subtest: sorting and equivalent duplicate candles do not change EMA weighting
+ok 30 - sorting and equivalent duplicate candles do not change EMA weighting
+  ---
+  duration_ms: 0.850687
+  type: 'test'
+  ...
+# Subtest: conflicting duplicates are UNKNOWN instead of using whichever candle arrived last
+ok 31 - conflicting duplicates are UNKNOWN instead of using whichever candle arrived last
+  ---
+  duration_ms: 0.938579
+  type: 'test'
+  ...
+# Subtest: missing, short, gapped, and stale histories never publish numeric indicators
+ok 32 - missing, short, gapped, and stale histories never publish numeric indicators
+  ---
+  duration_ms: 2.55823
+  type: 'test'
+  ...
+# Subtest: malformed OHLC values cannot be converted into zero or valid evidence
+ok 33 - malformed OHLC values cannot be converted into zero or valid evidence
+  ---
+  duration_ms: 16.811934
+  type: 'test'
+  ...
+# Subtest: coin, interval, timestamp grid and inclusive close-time identity must all match
+ok 34 - coin, interval, timestamp grid and inclusive close-time identity must all match
+  ---
+  duration_ms: 4.231751
+  type: 'test'
+  ...
+# Subtest: HIP-3 identity remains fully qualified throughout requests and analysis
+ok 35 - HIP-3 identity remains fully qualified throughout requests and analysis
+  ---
+  duration_ms: 4.412453
+  type: 'test'
+  ...
+# Subtest: invalid analysis contexts and numeric overflow fail closed
+ok 36 - invalid analysis contexts and numeric overflow fail closed
+  ---
+  duration_ms: 1.549115
+  type: 'test'
+  ...
+# Subtest: four fully confirmed EMA trends report LONG and SHORT direction agreement
+ok 37 - four fully confirmed EMA trends report LONG and SHORT direction agreement
+  ---
+  duration_ms: 14.274796
+  type: 'test'
+  ...
+# Subtest: conflicting and neutral complete timeframes are distinct from UNKNOWN data
+ok 38 - conflicting and neutral complete timeframes are distinct from UNKNOWN data
+  ---
+  duration_ms: 3.006873
+  type: 'test'
+  ...
+# Subtest: failed timeframe reasons survive aggregation without invalidating healthy intervals
+ok 39 - failed timeframe reasons survive aggregation without invalidating healthy intervals
+  ---
+  duration_ms: 1.194093
+  type: 'test'
+  ...
+# Subtest: aggregation rejects wrong-time, malformed, partial, or contradictory READY flags
+ok 40 - aggregation rejects wrong-time, malformed, partial, or contradictory READY flags
+  ---
+  duration_ms: 28.912958
+  type: 'test'
+  ...
+# Subtest: 4h EMA distances are descriptive and never automatically approve proximity
+ok 41 - 4h EMA distances are descriptive and never automatically approve proximity
+  ---
+  duration_ms: 1.276105
+  type: 'test'
+  ...
+# Subtest: closed EMA endpoint integration
+    # Subtest: four native closed windows share cutoff, exclude unfinished bars, and keep legacy momentum
+    ok 1 - four native closed windows share cutoff, exclude unfinished bars, and keep legacy momentum
+      ---
+      duration_ms: 1536.193274
+      type: 'test'
+      ...
+    # Subtest: a book that ages beyond ten seconds while native candles load cannot supply EMA distance
+    ok 2 - a book that ages beyond ten seconds while native candles load cannot supply EMA distance
+      ---
+      duration_ms: 1214.713053
+      type: 'test'
+      ...
+    # Subtest: partial upstream failures stay UNKNOWN and failed frames are retried, never cached as success
+    ok 3 - partial upstream failures stay UNKNOWN and failed frames are retried, never cached as success
+      ---
+      duration_ms: 1817.144055
+      type: 'test'
+      ...
+    # Subtest: invalid-json cannot confirm a native timeframe or suppress other frames
+    ok 4 - invalid-json cannot confirm a native timeframe or suppress other frames
+      ---
+      duration_ms: 1210.174168
+      type: 'test'
+      ...
+    # Subtest: body-error cannot confirm a native timeframe or suppress other frames
+    ok 5 - body-error cannot confirm a native timeframe or suppress other frames
+      ---
+      duration_ms: 1210.368135
+      type: 'test'
+      ...
+    # Subtest: header-timeout cannot confirm a native timeframe or suppress other frames
+    ok 6 - header-timeout cannot confirm a native timeframe or suppress other frames
+      ---
+      duration_ms: 1235.343085
+      type: 'test'
+      ...
+    # Subtest: body-timeout cannot confirm a native timeframe or suppress other frames
+    ok 7 - body-timeout cannot confirm a native timeframe or suppress other frames
+      ---
+      duration_ms: 1235.099713
+      type: 'test'
+      ...
+    # Subtest: missing-bar cannot confirm a native timeframe or suppress other frames
+    ok 8 - missing-bar cannot confirm a native timeframe or suppress other frames
+      ---
+      duration_ms: 1211.935398
+      type: 'test'
+      ...
+    # Subtest: native 429 requests use the existing four-retry maximum and recover through the same scheduler
+    ok 9 - native 429 requests use the existing four-retry maximum and recover through the same scheduler
+      ---
+      duration_ms: 3018.614907
+      type: 'test'
+      ...
+    # Subtest: native retries respect a nonzero Retry-After beyond the scheduler's 200ms gap
+    ok 10 - native retries respect a nonzero Retry-After beyond the scheduler's 200ms gap
+      ---
+      duration_ms: 1512.586323
+      type: 'test'
+      ...
+    # Subtest: concurrent callers deduplicate native frames, retain eight-second TTL, and keep rolling windows live
+    ok 11 - concurrent callers deduplicate native frames, retain eight-second TTL, and keep rolling windows live
+      ---
+      duration_ms: 3423.302171
+      type: 'test'
+      ...
+    # Subtest: a new closed five-minute boundary invalidates only that frame before TTL expiry
+    ok 12 - a new closed five-minute boundary invalidates only that frame before TTL expiry
+      ---
+      duration_ms: 1813.991707
+      type: 'test'
+      ...
+    # Subtest: HIP-3 native candle and order-book requests retain the resolved exact DEX prefix
+    ok 13 - HIP-3 native candle and order-book requests retain the resolved exact DEX prefix
+      ---
+      duration_ms: 1615.184479
+      type: 'test'
+      ...
+    # Subtest: intel preserves native analysis for rank and missing upstream analysis remains null
+    ok 14 - intel preserves native analysis for rank and missing upstream analysis remains null
+      ---
+      duration_ms: 1.813221
+      type: 'test'
+      ...
+    1..14
+ok 42 - closed EMA endpoint integration
+  ---
+  duration_ms: 22061.563765
+  type: 'test'
+  ...
+# Subtest: health response body deadline and compatibility
+    # Subtest: abort a body stalled after HTTP 200 headers
+    ok 1 - abort a body stalled after HTTP 200 headers
+      ---
+      duration_ms: 27.492846
+      type: 'test'
+      ...
+    # Subtest: JSON success
+    ok 2 - JSON success
+      ---
+      duration_ms: 8.173217
+      type: 'test'
+      ...
+    # Subtest: non-JSON success
+    ok 3 - non-JSON success
+      ---
+      duration_ms: 0.431157
+      type: 'test'
+      ...
+    # Subtest: upstream HTTP error
+    ok 4 - upstream HTTP error
+      ---
+      duration_ms: 0.299389
+      type: 'test'
+      ...
+    # Subtest: preserve non-timeout body errors
+    ok 5 - preserve non-timeout body errors
+      ---
+      duration_ms: 0.237417
+      type: 'test'
+      ...
+    1..5
+ok 43 - health response body deadline and compatibility
+  ---
+  duration_ms: 41.424247
+  type: 'test'
+  ...
+# Subtest: rank screener exposes conditional daytrade candidates without changing strict candidates
+ok 44 - rank screener exposes conditional daytrade candidates without changing strict candidates
+  ---
+  duration_ms: 34.361445
+  type: 'test'
+  ...
+# Subtest: rank exposes short-term daytrade classification without weakening swing gate
+ok 45 - rank exposes short-term daytrade classification without weakening swing gate
+  ---
+  duration_ms: 40.294551
+  type: 'test'
+  ...
+# Subtest: execution/data quality cannot inflate seven evidence groups into A
+ok 46 - execution/data quality cannot inflate seven evidence groups into A
+  ---
+  duration_ms: 3.189447
+  type: 'test'
+  ...
+# Subtest: missing/null inputs remain UNKNOWN, not failed or zero-valued evidence
+ok 47 - missing/null inputs remain UNKNOWN, not failed or zero-valued evidence
+  ---
+  duration_ms: 0.305158
+  type: 'test'
+  ...
+# Subtest: opposing Top5/Top20 cannot pass by weighted cancellation
+ok 48 - opposing Top5/Top20 cannot pass by weighted cancellation
+  ---
+  duration_ms: 0.254822
+  type: 'test'
+  ...
+# Subtest: stale or incomplete history cannot produce A despite good execution
+ok 49 - stale or incomplete history cannot produce A despite good execution
+  ---
+  duration_ms: 1.08641
+  type: 'test'
+  ...
+# Subtest: short-term data quality is separate from unchanged swing evaluation
+ok 50 - short-term data quality is separate from unchanged swing evaluation
+  ---
+  duration_ms: 7.983011
+  type: 'test'
+  ...
+# Subtest: omitted and empty screener limits use the documented default
+ok 51 - omitted and empty screener limits use the documented default
+  ---
+  duration_ms: 0.750286
+  type: 'test'
+  ...
+# Subtest: explicit screener limits preserve the 5..24 bounds
+ok 52 - explicit screener limits preserve the 5..24 bounds
+  ---
+  duration_ms: 1.86518
+  type: 'test'
+  ...
+# Subtest: rank consumes confirmed native EMA evidence without changing the strategy gates
+    # Subtest: LONG and SHORT native confirmation pass only the supplied evidence, keeping 7 groups and UNKNOWN external inputs
+    ok 1 - LONG and SHORT native confirmation pass only the supplied evidence, keeping 7 groups and UNKNOWN external inputs
+      ---
+      duration_ms: 9.757075
+      type: 'test'
+      ...
+    # Subtest: fully available but opposing or flat native returns fail the direction check
+    ok 2 - fully available but opposing or flat native returns fail the direction check
+      ---
+      duration_ms: 7.989451
+      type: 'test'
+      ...
+    # Subtest: H4 opposition fails while neutral H4 stays unknown; readiness is separate from agreement
+    ok 3 - H4 opposition fails while neutral H4 stays unknown; readiness is separate from agreement
+      ---
+      duration_ms: 3.733384
+      type: 'test'
+      ...
+    # Subtest: missing any native interval cannot confirm all timeframes
+    ok 4 - missing any native interval cannot confirm all timeframes
+      ---
+      duration_ms: 4.717871
+      type: 'test'
+      ...
+    # Subtest: READY labels cannot override missing, malformed, or contradictory native measurements
+    ok 5 - READY labels cannot override missing, malformed, or contradictory native measurements
+      ---
+      duration_ms: 83.502064
+      type: 'test'
+      ...
+    # Subtest: stale cached analysis is rechecked at 5m,15m and H4 boundaries and future cutoffs are unknown
+    ok 6 - stale cached analysis is rechecked at 5m,15m and H4 boundaries and future cutoffs are unknown
+      ---
+      duration_ms: 17.434239
+      type: 'test'
+      ...
+    # Subtest: invalid legacy evidence is never coerced into a passing zero
+    ok 7 - invalid legacy evidence is never coerced into a passing zero
+      ---
+      duration_ms: 6.392375
+      type: 'test'
+      ...
+    # Subtest: legacy momentum and funding thresholds retain their boundaries
+    ok 8 - legacy momentum and funding thresholds retain their boundaries
+      ---
+      duration_ms: 11.462134
+      type: 'test'
+      ...
+    # Subtest: EMA proximity and supplied PASS-looking flags cannot bypass unimplemented evidence
+    ok 9 - EMA proximity and supplied PASS-looking flags cannot bypass unimplemented evidence
+      ---
+      duration_ms: 0.567753
+      type: 'test'
+      ...
+    # Subtest: native EMA diagnostics do not change legacy swing scores or candidate inputs
+    ok 10 - native EMA diagnostics do not change legacy swing scores or candidate inputs
+      ---
+      duration_ms: 6.512556
+      type: 'test'
+      ...
+    1..10
+ok 53 - rank consumes confirmed native EMA evidence without changing the strategy gates
+  ---
+  duration_ms: 165.47256
+  type: 'test'
+  ...
+# Subtest: final daytrade gate requires 5/7, execution >= 0.70, and normal data
+ok 54 - final daytrade gate requires 5/7, execution >= 0.70, and normal data
+  ---
+  duration_ms: 1.283747
+  type: 'test'
+  ...
+# Subtest: rank exposes a separately gated daytradeCandidates list
+ok 55 - rank exposes a separately gated daytradeCandidates list
+  ---
+  duration_ms: 0.33925
+  type: 'test'
+  ...
+# Subtest: real mode=spot integration uses five official spot sources, shared in-flight work and eight-second cache
+ok 56 - real mode=spot integration uses five official spot sources, shared in-flight work and eight-second cache
+  ---
+  duration_ms: 824.161654
+  type: 'test'
+  ...
+# Subtest: mode=spot survives simultaneous upstream failures and exposes UNKNOWN without changing normal rank
+ok 57 - mode=spot survives simultaneous upstream failures and exposes UNKNOWN without changing normal rank
+  ---
+  duration_ms: 807.219556
+  type: 'test'
+  ...
+# Subtest: strict JSON and Japanese endpoints reuse the same eight-second observation without extra API work
+ok 58 - strict JSON and Japanese endpoints reuse the same eight-second observation without extra API work
+  ---
+  duration_ms: 825.969965
+  type: 'test'
+  ...
+# Subtest: spot additions preserve all legacy rank source, including trading gates and 429 limits
+ok 59 - spot additions preserve all legacy rank source, including trading gates and 429 limits
+  ---
+  duration_ms: 13.070844
+  type: 'test'
+  ...
+# Subtest: rank scheduler retains max two active requests and 200ms start spacing
+ok 60 - rank scheduler retains max two active requests and 200ms start spacing
+  ---
+  duration_ms: 9.188982
+  type: 'test'
+  ...
+# Subtest: rank 429 retries stop after four retries and can recover on the fifth attempt
+ok 61 - rank 429 retries stop after four retries and can recover on the fifth attempt
+  ---
+  duration_ms: 5.704963
+  type: 'test'
+  ...
+# Subtest: rank 429 respects Retry-After seconds and HTTP dates above exponential backoff
+ok 62 - rank 429 respects Retry-After seconds and HTTP dates above exponential backoff
+  ---
+  duration_ms: 2.824199
+  type: 'test'
+  ...
+# Subtest: rank cache remains single-flight for eight seconds and reloads at expiration
+ok 63 - rank cache remains single-flight for eight seconds and reloads at expiration
+  ---
+  duration_ms: 0.45929
+  type: 'test'
+  ...
+# Subtest: a rejected async loader is not cached as zero or retained as an in-flight result
+ok 64 - a rejected async loader is not cached as zero or retained as an in-flight result
+  ---
+  duration_ms: 0.603916
+  type: 'test'
+  ...
+# Subtest: rank transport aborts stalled responses and preserves non-429 upstream failures
+ok 65 - rank transport aborts stalled responses and preserves non-429 upstream failures
+  ---
+  duration_ms: 3.47748
+  type: 'test'
+  ...
+# Subtest: spot direction, missing venues, and stale observations cannot change legacy decisions
+ok 66 - spot direction, missing venues, and stale observations cannot change legacy decisions
+  ---
+  duration_ms: 10.647721
+  type: 'test'
+  ...
+# Subtest: default rank path uses only existing sources and retains its response contract
+ok 67 - default rank path uses only existing sources and retains its response contract
+  ---
+  duration_ms: 2.777149
+  type: 'test'
+  ...
+# Subtest: every successful and unavailable report keeps proposed thresholds out of trading
+ok 68 - every successful and unavailable report keeps proposed thresholds out of trading
+  ---
+  duration_ms: 31.22638
+  type: 'test'
+  ...
+# Subtest: independent arithmetic H4 fixtures identify both EMA pullback and EMA rally
+ok 69 - independent arithmetic H4 fixtures identify both EMA pullback and EMA rally
+  ---
+  duration_ms: 15.060405
+  type: 'test'
+  ...
+# Subtest: breakout-retest requires ordered distinct bars and freezes the prior twenty-bar level
+ok 70 - breakout-retest requires ordered distinct bars and freezes the prior twenty-bar level
+  ---
+  duration_ms: 14.993415
+  type: 'test'
+  ...
+# Subtest: a later H4 close cannot be applied backwards to a touch earlier in that H4 bar
+ok 71 - a later H4 close cannot be applied backwards to a touch earlier in that H4 bar
+  ---
+  duration_ms: 1.760052
+  type: 'test'
+  ...
+# Subtest: ATR is fixed before a touch and rejects an excursion instead of enlarging its own allowance
+ok 72 - ATR is fixed before a touch and rejects an excursion instead of enlarging its own allowance
+  ---
+  duration_ms: 2.520173
+  type: 'test'
+  ...
+# Subtest: wick-only breakout may be a separate EMA pullback but never a confirmed breakout-retest
+ok 73 - wick-only breakout may be a separate EMA pullback but never a confirmed breakout-retest
+  ---
+  duration_ms: 2.956027
+  type: 'test'
+  ...
+# Subtest: a touch on the current confirmation candle cannot supply the required earlier touch
+ok 74 - a touch on the current confirmation candle cannot supply the required earlier touch
+  ---
+  duration_ms: 4.285832
+  type: 'test'
+  ...
+# Subtest: the breakout candle's own wick cannot be reused as its later retest
+ok 75 - the breakout candle's own wick cannot be reused as its later retest
+  ---
+  duration_ms: 2.926152
+  type: 'test'
+  ...
+# Subtest: a touch older than four bars expires even when the latest close could confirm it
+ok 76 - a touch older than four bars expires even when the latest close could confirm it
+  ---
+  duration_ms: 3.126363
+  type: 'test'
+  ...
+# Subtest: recovery does not erase an intervening loss of the retest level
+ok 77 - recovery does not erase an intervening loss of the retest level
+  ---
+  duration_ms: 2.396487
+  type: 'test'
+  ...
+# Subtest: lingering inside the breakout zone is not a departure followed by a retest
+ok 78 - lingering inside the breakout zone is not a departure followed by a retest
+  ---
+  duration_ms: 5.391473
+  type: 'test'
+  ...
+# Subtest: a failed latest candle cannot revive an older successful-looking event
+ok 79 - a failed latest candle cannot revive an older successful-looking event
+  ---
+  duration_ms: 2.598711
+  type: 'test'
+  ...
+# Subtest: late confirmation after price has run beyond the chase cap is not a new entry candidate
+ok 80 - late confirmation after price has run beyond the chase cap is not a new entry candidate
+  ---
+  duration_ms: 2.375054
+  type: 'test'
+  ...
+# Subtest: later completed M5 continuation preserves the M15 event and its original anchor
+ok 81 - later completed M5 continuation preserves the M15 event and its original anchor
+  ---
+  duration_ms: 4.764421
+  type: 'test'
+  ...
+# Subtest: a subsequent completed M5 wick invalidates an M15 setup even after recovery
+ok 82 - a subsequent completed M5 wick invalidates an M15 setup even after recovery
+  ---
+  duration_ms: 11.103577
+  type: 'test'
+  ...
+# Subtest: the latest completed M5 close beyond one frozen ATR prevents chasing an earlier M15 signal
+ok 83 - the latest completed M5 close beyond one frozen ATR prevents chasing an earlier M15 signal
+  ---
+  duration_ms: 5.812885
+  type: 'test'
+  ...
+# Subtest: opposing or flat supporting timeframes block otherwise valid price patterns
+ok 84 - opposing or flat supporting timeframes block otherwise valid price patterns
+  ---
+  duration_ms: 25.028678
+  type: 'test'
+  ...
+# Subtest: volume ratios exclude the evaluated candle and use independent 15m and 5m baselines
+ok 85 - volume ratios exclude the evaluated candle and use independent 15m and 5m baselines
+  ---
+  duration_ms: 9.177044
+  type: 'test'
+  ...
+# Subtest: exact proposed volume boundaries pass and just-below values fail
+ok 86 - exact proposed volume boundaries pass and just-below values fail
+  ---
+  duration_ms: 9.364285
+  type: 'test'
+  ...
+# Subtest: both mean and median ratios are required to resist a distorted baseline
+ok 87 - both mean and median ratios are required to resist a distorted baseline
+  ---
+  duration_ms: 3.968376
+  type: 'test'
+  ...
+# Subtest: an opposite-direction volume spike or doji is not directional buying evidence
+ok 88 - an opposite-direction volume spike or doji is not directional buying evidence
+  ---
+  duration_ms: 14.281045
+  type: 'test'
+  ...
+# Subtest: bad recent volume remains UNKNOWN while independently valid price structure survives
+ok 89 - bad recent volume remains UNKNOWN while independently valid price structure survives
+  ---
+  duration_ms: 118.972746
+  type: 'test'
+  ...
+# Subtest: zero latest volume fails but zero/sparse baselines are unmeasurable
+ok 90 - zero latest volume fails but zero/sparse baselines are unmeasurable
+  ---
+  duration_ms: 5.125903
+  type: 'test'
+  ...
+# Subtest: finite inputs whose volume ratio overflows remain UNKNOWN with null ratios
+ok 91 - finite inputs whose volume ratio overflows remain UNKNOWN with null ratios
+  ---
+  duration_ms: 1.421504
+  type: 'test'
+  ...
+# Subtest: numeric volume strings normalize and equal duplicates do not double weight
+ok 92 - numeric volume strings normalize and equal duplicates do not double weight
+  ---
+  duration_ms: 5.320336
+  type: 'test'
+  ...
+# Subtest: conflicting duplicate volume is UNKNOWN in either order without poisoning price
+ok 93 - conflicting duplicate volume is UNKNOWN in either order without poisoning price
+  ---
+  duration_ms: 8.698867
+  type: 'test'
+  ...
+# Subtest: conflicting duplicate OHLC, malformed identity, or a gap cannot certify a setup
+ok 94 - conflicting duplicate OHLC, malformed identity, or a gap cannot certify a setup
+  ---
+  duration_ms: 24.158901
+  type: 'test'
+  ...
+# Subtest: a missing native timeframe is UNKNOWN rather than a complete negative price signal
+ok 95 - a missing native timeframe is UNKNOWN rather than a complete negative price signal
+  ---
+  duration_ms: 32.557959
+  type: 'test'
+  ...
+# Subtest: unfinished, future, and old candles do not alter reported events or volume
+ok 96 - unfinished, future, and old candles do not alter reported events or volume
+  ---
+  duration_ms: 8.937635
+  type: 'test'
+  ...
+# Subtest: a new close boundary requires the newly confirmed candle and cannot reuse stale evidence
+ok 97 - a new close boundary requires the newly confirmed candle and cannot reuse stale evidence
+  ---
+  duration_ms: 12.668665
+  type: 'test'
+  ...
+# Subtest: HIP-3 coin prefixes remain part of candle identity
+ok 98 - HIP-3 coin prefixes remain part of candle identity
+  ---
+  duration_ms: 2.204268
+  type: 'test'
+  ...
+# Subtest: missing or invalid request context fails closed without throwing or emitting approval
+ok 99 - missing or invalid request context fails closed without throwing or emitting approval
+  ---
+  duration_ms: 1.927132
+  type: 'test'
+  ...
+# Subtest: removing only the marked display additions reproduces the exact current-main rank source
+ok 100 - removing only the marked display additions reproduces the exact current-main rank source
+  ---
+  duration_ms: 16.001017
+  type: 'test'
+  ...
+# Subtest: proposed setup results never alter any legacy rank scores, checks, grades or candidate gates
+ok 101 - proposed setup results never alter any legacy rank scores, checks, grades or candidate gates
+  ---
+  duration_ms: 216.613186
+  type: 'test'
+  ...
+# Subtest: rank rejects stale, wrong-coin, future, or claimed-approved observational reports
+ok 102 - rank rejects stale, wrong-coin, future, or claimed-approved observational reports
+  ---
+  duration_ms: 13.511567
+  type: 'test'
+  ...
+# Subtest: rank accepts complete causal price observations and rejects contradictory PASS labels
+ok 103 - rank accepts complete causal price observations and rejects contradictory PASS labels
+  ---
+  duration_ms: 87.705593
+  type: 'test'
+  ...
+# Subtest: signal and intel reuse existing candle requests and preserve independent EMA quality
+    # Subtest: one native request per timeframe; repeated analysis uses same eight-second cache
+    ok 1 - one native request per timeframe; repeated analysis uses same eight-second cache
+      ---
+      duration_ms: 1616.973651
+      type: 'test'
+      ...
+    # Subtest: missing volume keeps EMA ready and is reported unknown, including on cache hits
+    ok 2 - missing volume keeps EMA ready and is reported unknown, including on cache hits
+      ---
+      duration_ms: 3021.665549
+      type: 'test'
+      ...
+    # Subtest: failed H4 leaves lower-timeframe volume observable and legacy response usable
+    ok 3 - failed H4 leaves lower-timeframe volume observable and legacy response usable
+      ---
+      duration_ms: 1211.622658
+      type: 'test'
+      ...
+    # Subtest: intel carries shadow evidence and defaults absent evidence to null
+    ok 4 - intel carries shadow evidence and defaults absent evidence to null
+      ---
+      duration_ms: 7.027917
+      type: 'test'
+      ...
+    1..4
+ok 104 - signal and intel reuse existing candle requests and preserve independent EMA quality
+  ---
+  duration_ms: 5859.55881
+  type: 'test'
+  ...
+# Subtest: legacy spot:check now exits 2 for HTTP-successful partial reports
+ok 105 - legacy spot:check now exits 2 for HTTP-successful partial reports
+  ---
+  duration_ms: 929.310894
+  type: 'test'
+  ...
+# Subtest: non-numeric exchange trade IDs cannot produce complete flow from terminal pages
+ok 106 - non-numeric exchange trade IDs cannot produce complete flow from terminal pages
+  ---
+  duration_ms: 13.751551
+  type: 'test'
+  ...
+# Subtest: decimal IDs beyond Number precision remain exact strings; Bybit UUIDs remain supported
+ok 107 - decimal IDs beyond Number precision remain exact strings; Bybit UUIDs remain supported
+  ---
+  duration_ms: 0.464246
+  type: 'test'
+  ...
+# Subtest: finite venue totals that overflow when combined are never published as complete aggregate metrics
+ok 108 - finite venue totals that overflow when combined are never published as complete aggregate metrics
+  ---
+  duration_ms: 17.952446
+  type: 'test'
+  ...
+# Subtest: a full page ending at the final millisecond cannot certify that millisecond after the next request fails
+ok 109 - a full page ending at the final millisecond cannot certify that millisecond after the next request fails
+  ---
+  duration_ms: 50.077765
+  type: 'test'
+  ...
+# Subtest: Kraken requires its numeric string last cursor even on empty and short terminal pages
+ok 110 - Kraken requires its numeric string last cursor even on empty and short terminal pages
+  ---
+  duration_ms: 9.735814
+  type: 'test'
+  ...
+# Subtest: a repeated nonempty short forward page cannot falsely certify the unobserved remainder
+ok 111 - a repeated nonempty short forward page cannot falsely certify the unobserved remainder
+  ---
+  duration_ms: 9.006709
+  type: 'test'
+  ...
+# Subtest: a forward response containing only pre-window trades cannot prove an empty requested window
+ok 112 - a forward response containing only pre-window trades cannot prove an empty requested window
+  ---
+  duration_ms: 3.738432
+  type: 'test'
+  ...
+# Subtest: all five exchange schemas normalize to taker buy/sell, including Coinbase inversion
+ok 113 - all five exchange schemas normalize to taker buy/sell, including Coinbase inversion
+  ---
+  duration_ms: 8.175903
+  type: 'test'
+  ...
+# Subtest: malformed fields, prices, side, future timestamps, wrong markets and unsafe IDs are rejected
+ok 114 - malformed fields, prices, side, future timestamps, wrong markets and unsafe IDs are rejected
+  ---
+  duration_ms: 0.786821
+  type: 'test'
+  ...
+# Subtest: window delta, money amounts, volume and minute CVD use explicit window origins
+ok 115 - window delta, money amounts, volume and minute CVD use explicit window origins
+  ---
+  duration_ms: 1.041964
+  type: 'test'
+  ...
+# Subtest: fixed half-open boundaries include start and exclude end and older trades
+ok 116 - fixed half-open boundaries include start and exclude end and older trades
+  ---
+  duration_ms: 1.127873
+  type: 'test'
+  ...
+# Subtest: Binance advances by aggregate ID across 1000 trades in the same millisecond
+ok 117 - Binance advances by aggregate ID across 1000 trades in the same millisecond
+  ---
+  duration_ms: 53.774603
+  type: 'test'
+  ...
+# Subtest: page overlaps deduplicate trade IDs without collapsing same-time trades
+ok 118 - page overlaps deduplicate trade IDs without collapsing same-time trades
+  ---
+  duration_ms: 0.736034
+  type: 'test'
+  ...
+# Subtest: Coinbase uses CB-AFTER and OKX uses after with spot trade ID paging
+ok 119 - Coinbase uses CB-AFTER and OKX uses after with spot trade ID paging
+  ---
+  duration_ms: 1.047903
+  type: 'test'
+  ...
+# Subtest: Kraken preserves nanosecond cursor as a string without Number precision loss
+ok 120 - Kraken preserves nanosecond cursor as a string without Number precision loss
+  ---
+  duration_ms: 4.429848
+  type: 'test'
+  ...
+# Subtest: latest Bybit 60 trades are only a sample, never a complete 15m or 1h window
+ok 121 - latest Bybit 60 trades are only a sample, never a complete 15m or 1h window
+  ---
+  duration_ms: 0.961693
+  type: 'test'
+  ...
+# Subtest: page budget truncation retains observed values and marks coverage incomplete
+ok 122 - page budget truncation retains observed values and marks coverage incomplete
+  ---
+  duration_ms: 3.756798
+  type: 'test'
+  ...
+# Subtest: partial history can prove 15m while 1h remains unknown after a later fetch failure
+ok 123 - partial history can prove 15m while 1h remains unknown after a later fetch failure
+  ---
+  duration_ms: 0.665038
+  type: 'test'
+  ...
+# Subtest: missing/stalled pagination terminates without producing full-window evidence
+ok 124 - missing/stalled pagination terminates without producing full-window evidence
+  ---
+  duration_ms: 0.600831
+  type: 'test'
+  ...
+# Subtest: a successful bounded empty history is true zero, while failed/malformed data are null
+ok 125 - a successful bounded empty history is true zero, while failed/malformed data are null
+  ---
+  duration_ms: 3.484199
+  type: 'test'
+  ...
+# Subtest: conflicting duplicate trade IDs invalidate completeness
+ok 126 - conflicting duplicate trade IDs invalidate completeness
+  ---
+  duration_ms: 0.204377
+  type: 'test'
+  ...
+# Subtest: Bybit collector 15m/1h warmup, gaps and stale snapshots are independently qualified
+ok 127 - Bybit collector 15m/1h warmup, gaps and stale snapshots are independently qualified
+  ---
+  duration_ms: 1.49992
+  type: 'test'
+  ...
+# Subtest: invalid Bybit stored schema is rejected, and a gap never becomes a synthetic zero
+ok 128 - invalid Bybit stored schema is rejected, and a gap never becomes a synthetic zero
+  ---
+  duration_ms: 0.874201
+  type: 'test'
+  ...
+# Subtest: cross-exchange comparison keeps USD/USDT separate and excludes missing/partial venues
+ok 129 - cross-exchange comparison keeps USD/USDT separate and excludes missing/partial venues
+  ---
+  duration_ms: 0.811608
+  type: 'test'
+  ...
+# Subtest: direction conflict and quiet complete windows remain distinct from missing evidence
+ok 130 - direction conflict and quiet complete windows remain distinct from missing evidence
+  ---
+  duration_ms: 0.497276
+  type: 'test'
+  ...
+# Subtest: all five network failures return a usable unavailable report with no false zero or signal
+ok 131 - all five network failures return a usable unavailable report with no false zero or signal
+  ---
+  duration_ms: 1.17906
+  type: 'test'
+  ...
+# Subtest: healthy venues survive one failed venue and service uses one common cutoff
+ok 132 - healthy venues survive one failed venue and service uses one common cutoff
+  ---
+  duration_ms: 1.058829
+  type: 'test'
+  ...
+# Subtest: collector storage failure falls back to explicit recent-trade sample without destroying other venues
+ok 133 - collector storage failure falls back to explicit recent-trade sample without destroying other venues
+  ---
+  duration_ms: 1.109655
+  type: 'test'
+  ...
+# Subtest: service caps environment budgets and stale REST responses cannot enter comparisons
+ok 134 - service caps environment budgets and stale REST responses cannot enter comparisons
+  ---
+  duration_ms: 0.813851
+  type: 'test'
+  ...
+# Subtest: success forwards request options and normalizes Coinbase cursor headers
+ok 135 - success forwards request options and normalizes Coinbase cursor headers
+  ---
+  duration_ms: 8.974651
+  type: 'test'
+  ...
+# Subtest: generic Redis REST forwards POST headers/body without exchange error interpretation
+ok 136 - generic Redis REST forwards POST headers/body without exchange error interpretation
+  ---
+  duration_ms: 0.850617
+  type: 'test'
+  ...
+# Subtest: 429 exponential backoff uses four retries, five total attempts
+ok 137 - 429 exponential backoff uses four retries, five total attempts
+  ---
+  duration_ms: 8.059809
+  type: 'test'
+  ...
+# Subtest: exhausted 429 retries throw sanitized error and retain a host cooldown
+ok 138 - exhausted 429 retries throw sanitized error and retain a host cooldown
+  ---
+  duration_ms: 6.470061
+  type: 'test'
+  ...
+# Subtest: Retry-After seconds overrides the shorter exponential delay
+ok 139 - Retry-After seconds overrides the shorter exponential delay
+  ---
+  duration_ms: 1.17915
+  type: 'test'
+  ...
+# Subtest: Retry-After HTTP-date overrides the shorter exponential delay
+ok 140 - Retry-After HTTP-date overrides the shorter exponential delay
+  ---
+  duration_ms: 0.637767
+  type: 'test'
+  ...
+# Subtest: Retry-After beyond deadline fails without an early retry
+ok 141 - Retry-After beyond deadline fails without an early retry
+  ---
+  duration_ms: 0.675134
+  type: 'test'
+  ...
+# Subtest: host cooldown gates other requests queued before the 429 arrived
+ok 142 - host cooldown gates other requests queued before the 429 arrived
+  ---
+  duration_ms: 9.108542
+  type: 'test'
+  ...
+# Subtest: HTTP 200 OKX 50011 is retried with the provider cooldown
+ok 143 - HTTP 200 OKX 50011 is retried with the provider cooldown
+  ---
+  duration_ms: 1.934864
+  type: 'test'
+  ...
+# Subtest: HTTP 200 OKX 50040 is retried with the provider cooldown
+ok 144 - HTTP 200 OKX 50040 is retried with the provider cooldown
+  ---
+  duration_ms: 1.031688
+  type: 'test'
+  ...
+# Subtest: HTTP 200 Bybit 10006 is retried with the provider cooldown
+ok 145 - HTTP 200 Bybit 10006 is retried with the provider cooldown
+  ---
+  duration_ms: 0.874473
+  type: 'test'
+  ...
+# Subtest: HTTP 200 Kraken rate limit is retried with the provider cooldown
+ok 146 - HTTP 200 Kraken rate limit is retried with the provider cooldown
+  ---
+  duration_ms: 1.476466
+  type: 'test'
+  ...
+# Subtest: HTTP 200 Kraken throttle timestamp is retried with the provider cooldown
+ok 147 - HTTP 200 Kraken throttle timestamp is retried with the provider cooldown
+  ---
+  duration_ms: 0.958549
+  type: 'test'
+  ...
+# Subtest: standalone scheduler enforces at most two active and at least 200ms between starts
+ok 148 - standalone scheduler enforces at most two active and at least 200ms between starts
+  ---
+  duration_ms: 9.672338
+  type: 'test'
+  ...
+# Subtest: Kraken start interval is at least 1000ms even with rank's injected scheduler
+ok 149 - Kraken start interval is at least 1000ms even with rank's injected scheduler
+  ---
+  duration_ms: 20.963626
+  type: 'test'
+  ...
+# Subtest: expired queue deadline rejects promptly and the later queue release makes no fetch
+ok 150 - expired queue deadline rejects promptly and the later queue release makes no fetch
+  ---
+  duration_ms: 5.292985
+  type: 'test'
+  ...
+# Subtest: deadline already reached prevents scheduling and fetching
+ok 151 - deadline already reached prevents scheduling and fetching
+  ---
+  duration_ms: 0.496435
+  type: 'test'
+  ...
+# Subtest: fetch timeout aborts an uncooperative operation without hanging
+ok 152 - fetch timeout aborts an uncooperative operation without hanging
+  ---
+  duration_ms: 3.232492
+  type: 'test'
+  ...
+# Subtest: body timeout aborts an uncooperative operation without hanging
+ok 153 - body timeout aborts an uncooperative operation without hanging
+  ---
+  duration_ms: 0.961083
+  type: 'test'
+  ...
+# Subtest: absolute deadline bounds a stalled body before the longer request timeout
+ok 154 - absolute deadline bounds a stalled body before the longer request timeout
+  ---
+  duration_ms: 0.887892
+  type: 'test'
+  ...
+# Subtest: 429 error bodies are not read and cannot delay recovery
+ok 155 - 429 error bodies are not read and cannot delay recovery
+  ---
+  duration_ms: 11.237217
+  type: 'test'
+  ...
+# Subtest: HTTP 418 is not automatically retried
+ok 156 - HTTP 418 is not automatically retried
+  ---
+  duration_ms: 0.406269
+  type: 'test'
+  ...
+# Subtest: HTTP 403 is not automatically retried
+ok 157 - HTTP 403 is not automatically retried
+  ---
+  duration_ms: 0.153871
+  type: 'test'
+  ...
+# Subtest: HTTP 500 is not automatically retried
+ok 158 - HTTP 500 is not automatically retried
+  ---
+  duration_ms: 0.154702
+  type: 'test'
+  ...
+# Subtest: Bybit 403 is not retried and blocks its host for at least ten minutes
+ok 159 - Bybit 403 is not retried and blocks its host for at least ten minutes
+  ---
+  duration_ms: 2.725019
+  type: 'test'
+  ...
+# Subtest: Binance negative error produces a sanitized API_ERROR
+ok 160 - Binance negative error produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.481953
+  type: 'test'
+  ...
+# Subtest: Coinbase message produces a sanitized API_ERROR
+ok 161 - Coinbase message produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.297907
+  type: 'test'
+  ...
+# Subtest: OKX nonzero code produces a sanitized API_ERROR
+ok 162 - OKX nonzero code produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.337306
+  type: 'test'
+  ...
+# Subtest: Bybit nonzero retCode produces a sanitized API_ERROR
+ok 163 - Bybit nonzero retCode produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.241002
+  type: 'test'
+  ...
+# Subtest: Kraken error list produces a sanitized API_ERROR
+ok 164 - Kraken error list produces a sanitized API_ERROR
+  ---
+  duration_ms: 0.292139
+  type: 'test'
+  ...
+# Subtest: invalid JSON, scalar JSON and network failures are distinct and sanitized
+ok 165 - invalid JSON, scalar JSON and network failures are distinct and sanitized
+  ---
+  duration_ms: 1.285959
+  type: 'test'
+  ...
+# Subtest: maxRetries may reduce but cannot exceed the four-retry cap
+ok 166 - maxRetries may reduce but cannot exceed the four-retry cap
+  ---
+  duration_ms: 4.675617
+  type: 'test'
+  ...
+# Subtest: large finite queue deadlines are not shortened by the native timer limit
+ok 167 - large finite queue deadlines are not shortened by the native timer limit
+  ---
+  duration_ms: 1.258749
+  type: 'test'
+  ...
+# Subtest: unexpected scheduler errors do not expose raw messages
+ok 168 - unexpected scheduler errors do not expose raw messages
+  ---
+  duration_ms: 0.287381
+  type: 'test'
+  ...
+# Subtest: unexpected headers errors do not expose raw messages
+ok 169 - unexpected headers errors do not expose raw messages
+  ---
+  duration_ms: 0.280271
+  type: 'test'
+  ...
+# Subtest: CLI default performs one bounded public GET and accepts only the fully verified response
+ok 170 - CLI default performs one bounded public GET and accepts only the fully verified response
+  ---
+  duration_ms: 28.05325
+  type: 'test'
+  ...
+# Subtest: CLI partial response uses exit 2 even though HTTP is 200 and API ok is true
+ok 171 - CLI partial response uses exit 2 even though HTTP is 200 and API ok is true
+  ---
+  duration_ms: 5.211091
+  type: 'test'
+  ...
+# Subtest: CLI numeric contradiction uses exit 1
+ok 172 - CLI numeric contradiction uses exit 1
+  ---
+  duration_ms: 3.735155
+  type: 'test'
+  ...
+# Subtest: CLI historical file verification makes no network request and labels freshness as historical
+ok 173 - CLI historical file verification makes no network request and labels freshness as historical
+  ---
+  duration_ms: 53.846108
+  type: 'test'
+  ...
+# Subtest: CLI file mode checks current verification time unless historical replay is explicit
+ok 174 - CLI file mode checks current verification time unless historical replay is explicit
+  ---
+  duration_ms: 17.912582
+  type: 'test'
+  ...
+# Subtest: CLI malformed local JSON is a failed input without reflecting private contents
+ok 175 - CLI malformed local JSON is a failed input without reflecting private contents
+  ---
+  duration_ms: 8.894318
+  type: 'test'
+  ...
+# Subtest: CLI absent input file returns failure with a safe code
+ok 176 - CLI absent input file returns failure with a safe code
+  ---
+  duration_ms: 0.647522
+  type: 'test'
+  ...
+# Subtest: CLI invalid args, duplicate switches, unsafe URLs and mixed sources never fetch
+ok 177 - CLI invalid args, duplicate switches, unsafe URLs and mixed sources never fetch
+  ---
+  duration_ms: 0.850947
+  type: 'test'
+  ...
+# Subtest: CLI HTTP failures and redirects yield UNKNOWN without retry or error-body disclosure
+ok 178 - CLI HTTP failures and redirects yield UNKNOWN without retry or error-body disclosure
+  ---
+  duration_ms: 2.670778
+  type: 'test'
+  ...
+# Subtest: CLI fetch failure keeps unverified market data UNKNOWN and removes error secrets
+ok 179 - CLI fetch failure keeps unverified market data UNKNOWN and removes error secrets
+  ---
+  duration_ms: 0.371888
+  type: 'test'
+  ...
+# Subtest: CLI malformed remote JSON and an absent response body stay UNKNOWN
+ok 180 - CLI malformed remote JSON and an absent response body stay UNKNOWN
+  ---
+  duration_ms: 0.767372
+  type: 'test'
+  ...
+# Subtest: CLI limits both network and local-file payloads to two MiB
+ok 181 - CLI limits both network and local-file payloads to two MiB
+  ---
+  duration_ms: 12.177746
+  type: 'test'
+  ...
+# Subtest: CLI help is Japanese, read-only and does not contact an API
+ok 182 - CLI help is Japanese, read-only and does not contact an API
+  ---
+  duration_ms: 0.26645
+  type: 'test'
+  ...
+# Subtest: CLI process returns a real nonzero exit status for a captured PARTIAL report
+ok 183 - CLI process returns a real nonzero exit status for a captured PARTIAL report
+  ---
+  duration_ms: 79.677544
+  type: 'test'
+  ...
+# Subtest: only the optional strict-view block changes rank from the inspected main commit
+ok 184 - only the optional strict-view block changes rank from the inspected main commit
+  ---
+  duration_ms: 9.189661
+  type: 'test'
+  ...
+# Subtest: real collector and aggregator expose enough evidence for independent full verification
+ok 185 - real collector and aggregator expose enough evidence for independent full verification
+  ---
+  duration_ms: 12.496934
+  type: 'test'
+  ...
+# Subtest: real reconnect emits minute-specific gap evidence, not invented continuous coverage
+ok 186 - real reconnect emits minute-specific gap evidence, not invented continuous coverage
+  ---
+  duration_ms: 3.124269
+  type: 'test'
+  ...
+# Subtest: old snapshots retain analytics compatibility but have no invented verification evidence
+ok 187 - old snapshots retain analytics compatibility but have no invented verification evidence
+  ---
+  duration_ms: 4.695166
+  type: 'test'
+  ...
+# Subtest: invalid added collector evidence is rejected while optional legacy fields remain supported
+ok 188 - invalid added collector evidence is rejected while optional legacy fields remain supported
+  ---
+  duration_ms: 2.452741
+  type: 'test'
+  ...
+# Subtest: REST traversal bounds survive summarization without claiming Bybit recent trades prove history
+ok 189 - REST traversal bounds survive summarization without claiming Bybit recent trades prove history
+  ---
+  duration_ms: 0.40622
+  type: 'test'
+  ...
+# Subtest: storage diagnostics distinguish known failure codes without exposing messages, URLs or tokens
+ok 190 - storage diagnostics distinguish known failure codes without exposing messages, URLs or tokens
+  ---
+  duration_ms: 0.836095
+  type: 'test'
+  ...
+# Subtest: storage read diagnosis survives REST fallback and still leaves unknown final CVD
+ok 191 - storage read diagnosis survives REST fallback and still leaves unknown final CVD
+  ---
+  duration_ms: 1.435615
+  type: 'test'
+  ...
+# Subtest: strict verification accepts exactly five complete venues and all ten independently valid windows
+ok 192 - strict verification accepts exactly five complete venues and all ten independently valid windows
+  ---
+  duration_ms: 9.707749
+  type: 'test'
+  ...
+# Subtest: verified zero trades are distinct from missing metrics, including FLAT and zero CVD
+ok 193 - verified zero trades are distinct from missing metrics, including FLAT and zero CVD
+  ---
+  duration_ms: 2.645801
+  type: 'test'
+  ...
+# Subtest: complete data with mixed BUY and SELL directions still passes data verification
+ok 194 - complete data with mixed BUY and SELL directions still passes data verification
+  ---
+  duration_ms: 2.167443
+  type: 'test'
+  ...
+# Subtest: balanced nonzero buying and selling yields valid FLAT data
+ok 195 - balanced nonzero buying and selling yields valid FLAT data
+  ---
+  duration_ms: 3.596648
+  type: 'test'
+  ...
+# Subtest: PARTIAL with four of five venues never returns success or asserts all-five agreement
+ok 196 - PARTIAL with four of five venues never returns success or asserts all-five agreement
+  ---
+  duration_ms: 1.623347
+  type: 'test'
+  ...
+# Subtest: one of five venues complete still reports UNKNOWN
+ok 197 - one of five venues complete still reports UNKNOWN
+  ---
+  duration_ms: 0.623536
+  type: 'test'
+  ...
+# Subtest: 15m completeness is retained separately when the same venue cannot finish 1h
+ok 198 - 15m completeness is retained separately when the same venue cannot finish 1h
+  ---
+  duration_ms: 1.083686
+  type: 'test'
+  ...
+# Subtest: all missing windows retain UNKNOWN and null CVD rather than a successful zero result
+ok 199 - all missing windows retain UNKNOWN and null CVD rather than a successful zero result
+  ---
+  duration_ms: 0.580671
+  type: 'test'
+  ...
+# Subtest: missing venue and empty venue list cannot inherit a complete top-level summary
+ok 200 - missing venue and empty venue list cannot inherit a complete top-level summary
+  ---
+  duration_ms: 1.054803
+  type: 'test'
+  ...
+# Subtest: duplicate and unexpected exchanges cannot substitute for the required five unique venues
+ok 201 - duplicate and unexpected exchanges cannot substitute for the required five unique venues
+  ---
+  duration_ms: 1.208283
+  type: 'test'
+  ...
+# Subtest: unsupported market, quote, schema and trading flags invalidate provenance
+ok 202 - unsupported market, quote, schema and trading flags invalidate provenance
+  ---
+  duration_ms: 6.394776
+  type: 'test'
+  ...
+# Subtest: missing methodology or REST coverage proof remains unverified
+ok 203 - missing methodology or REST coverage proof remains unverified
+  ---
+  duration_ms: 1.222495
+  type: 'test'
+  ...
+# Subtest: null is never coerced into a valid complete-window buyBase
+ok 204 - null is never coerced into a valid complete-window buyBase
+  ---
+  duration_ms: 0.48672
+  type: 'test'
+  ...
+# Subtest: null is never coerced into a valid complete-window sellBase
+ok 205 - null is never coerced into a valid complete-window sellBase
+  ---
+  duration_ms: 0.397907
+  type: 'test'
+  ...
+# Subtest: null is never coerced into a valid complete-window buyQuote
+ok 206 - null is never coerced into a valid complete-window buyQuote
+  ---
+  duration_ms: 0.431809
+  type: 'test'
+  ...
+# Subtest: null is never coerced into a valid complete-window sellQuote
+ok 207 - null is never coerced into a valid complete-window sellQuote
+  ---
+  duration_ms: 0.451788
+  type: 'test'
+  ...
+# Subtest: null is never coerced into a valid complete-window tradeCount
+ok 208 - null is never coerced into a valid complete-window tradeCount
+  ---
+  duration_ms: 0.489795
+  type: 'test'
+  ...
+# Subtest: null is never coerced into a valid complete-window volumeBase
+ok 209 - null is never coerced into a valid complete-window volumeBase
+  ---
+  duration_ms: 0.547221
+  type: 'test'
+  ...
+# Subtest: null is never coerced into a valid complete-window volumeQuote
+ok 210 - null is never coerced into a valid complete-window volumeQuote
+  ---
+  duration_ms: 0.45347
+  type: 'test'
+  ...
+# Subtest: null is never coerced into a valid complete-window deltaBase
+ok 211 - null is never coerced into a valid complete-window deltaBase
+  ---
+  duration_ms: 0.509635
+  type: 'test'
+  ...
+# Subtest: null is never coerced into a valid complete-window deltaQuote
+ok 212 - null is never coerced into a valid complete-window deltaQuote
+  ---
+  duration_ms: 0.801373
+  type: 'test'
+  ...
+# Subtest: numeric strings, NaN, infinity, negative volume and fractional trade counts are rejected
+ok 213 - numeric strings, NaN, infinity, negative volume and fractional trade counts are rejected
+  ---
+  duration_ms: 2.835215
+  type: 'test'
+  ...
+# Subtest: buy/sell totals, volume and delta identities are each independently checked
+ok 214 - buy/sell totals, volume and delta identities are each independently checked
+  ---
+  duration_ms: 3.226141
+  type: 'test'
+  ...
+# Subtest: buy direction cannot survive a contradictory numeric delta
+ok 215 - buy direction cannot survive a contradictory numeric delta
+  ---
+  duration_ms: 0.428733
+  type: 'test'
+  ...
+# Subtest: zero volume must have zero trade count, zero native quote and FLAT direction
+ok 216 - zero volume must have zero trade count, zero native quote and FLAT direction
+  ---
+  duration_ms: 1.786942
+  type: 'test'
+  ...
+# Subtest: COMPLETE with false complete flag, partial coverage or nonempty gap reasons is rejected
+ok 217 - COMPLETE with false complete flag, partial coverage or nonempty gap reasons is rejected
+  ---
+  duration_ms: 1.240943
+  type: 'test'
+  ...
+# Subtest: an incomplete window cannot publish final values or CVD as if they were verified
+ok 218 - an incomplete window cannot publish final values or CVD as if they were verified
+  ---
+  duration_ms: 1.238298
+  type: 'test'
+  ...
+# Subtest: incomplete observations without a usable reason stay UNKNOWN
+ok 219 - incomplete observations without a usable reason stay UNKNOWN
+  ---
+  duration_ms: 3.433943
+  type: 'test'
+  ...
+# Subtest: CVD origin, endpoint and the first, middle and last cumulative points are checked
+ok 220 - CVD origin, endpoint and the first, middle and last cumulative points are checked
+  ---
+  duration_ms: 2.610518
+  type: 'test'
+  ...
+# Subtest: missing, extra, duplicate and reordered CVD minutes cannot count as full coverage
+ok 221 - missing, extra, duplicate and reordered CVD minutes cannot count as full coverage
+  ---
+  duration_ms: 2.709777
+  type: 'test'
+  ...
+# Subtest: CVD minute delta cannot exceed volume and minute counts must agree with totals
+ok 222 - CVD minute delta cannot exceed volume and minute counts must agree with totals
+  ---
+  duration_ms: 2.416046
+  type: 'test'
+  ...
+# Subtest: one API record per minute cannot represent both a buy and a sell even with consistent count totals
+ok 223 - one API record per minute cannot represent both a buy and a sell even with consistent count totals
+  ---
+  duration_ms: 0.677136
+  type: 'test'
+  ...
+# Subtest: a single buy or sell record per minute remains valid when all volume belongs to that side
+ok 224 - a single buy or sell record per minute remains valid when all volume belongs to that side
+  ---
+  duration_ms: 3.221846
+  type: 'test'
+  ...
+# Subtest: 15m must equal the trailing 15 minutes of 1h even when its own arithmetic is self-consistent
+ok 225 - 15m must equal the trailing 15 minutes of 1h even when its own arithmetic is self-consistent
+  ---
+  duration_ms: 0.665609
+  type: 'test'
+  ...
+# Subtest: window bounds must match 15m and 1h at a shared exact completed UTC minute
+ok 226 - window bounds must match 15m and 1h at a shared exact completed UTC minute
+  ---
+  duration_ms: 1.470437
+  type: 'test'
+  ...
+# Subtest: stale generated timestamps cannot be refreshed by servedAt or cacheAge
+ok 227 - stale generated timestamps cannot be refreshed by servedAt or cacheAge
+  ---
+  duration_ms: 0.609335
+  type: 'test'
+  ...
+# Subtest: old acquisition window is detected even when all response timestamps are fresh
+ok 228 - old acquisition window is detected even when all response timestamps are fresh
+  ---
+  duration_ms: 0.537336
+  type: 'test'
+  ...
+# Subtest: stale source receipt blocks completion even if the report itself is fresh
+ok 229 - stale source receipt blocks completion even if the report itself is fresh
+  ---
+  duration_ms: 3.143537
+  type: 'test'
+  ...
+# Subtest: future report and source timestamps are rejected instead of yielding negative data age
+ok 230 - future report and source timestamps are rejected instead of yielding negative data age
+  ---
+  duration_ms: 1.221102
+  type: 'test'
+  ...
+# Subtest: inconsistent collection duration cannot authenticate an old asOf time
+ok 231 - inconsistent collection duration cannot authenticate an old asOf time
+  ---
+  duration_ms: 0.495083
+  type: 'test'
+  ...
+# Subtest: REST page traversal coverage must actually enclose the entire claimed window
+ok 232 - REST page traversal coverage must actually enclose the entire claimed window
+  ---
+  duration_ms: 0.973982
+  type: 'test'
+  ...
+# Subtest: invalid REST rows and zero fetched pages cannot prove COMPLETE windows
+ok 233 - invalid REST rows and zero fetched pages cannot prove COMPLETE windows
+  ---
+  duration_ms: 1.716827
+  type: 'test'
+  ...
+# Subtest: REST first and last trades cannot be future, outside the retained hour or reversed
+ok 234 - REST first and last trades cannot be future, outside the retained hour or reversed
+  ---
+  duration_ms: 1.824108
+  type: 'test'
+  ...
+# Subtest: REST coverage cannot claim an unobserved future end
+ok 235 - REST coverage cannot claim an unobserved future end
+  ---
+  duration_ms: 0.471848
+  type: 'test'
+  ...
+# Subtest: complete nonzero REST history requires first and last trade-time evidence
+ok 236 - complete nonzero REST history requires first and last trade-time evidence
+  ---
+  duration_ms: 0.767862
+  type: 'test'
+  ...
+# Subtest: a complete empty REST hour cannot also contain a trade timestamp
+ok 237 - a complete empty REST hour cannot also contain a trade timestamp
+  ---
+  duration_ms: 0.416425
+  type: 'test'
+  ...
+# Subtest: an error cannot coexist with a fully completed REST hour, but may coexist with completed 15m
+ok 238 - an error cannot coexist with a fully completed REST hour, but may coexist with completed 15m
+  ---
+  duration_ms: 1.278058
+  type: 'test'
+  ...
+# Subtest: observation gate status cannot claim a trading PASS
+ok 239 - observation gate status cannot claim a trading PASS
+  ---
+  duration_ms: 0.410316
+  type: 'test'
+  ...
+# Subtest: missing CVD is explicitly UNKNOWN in its local diagnostic
+ok 240 - missing CVD is explicitly UNKNOWN in its local diagnostic
+  ---
+  duration_ms: 0.59999
+  type: 'test'
+  ...
+# Subtest: timestamps outside JavaScript Date range fail safely and never break Japanese output
+ok 241 - timestamps outside JavaScript Date range fail safely and never break Japanese output
+  ---
+  duration_ms: 13.186019
+  type: 'test'
+  ...
+# Subtest: Bybit recent REST trades cannot replace a healthy continuous collector
+ok 242 - Bybit recent REST trades cannot replace a healthy continuous collector
+  ---
+  duration_ms: 0.534762
+  type: 'test'
+  ...
+# Subtest: Bybit source label alone is insufficient evidence of an operating collector
+ok 243 - Bybit source label alone is insufficient evidence of an operating collector
+  ---
+  duration_ms: 0.527462
+  type: 'test'
+  ...
+# Subtest: Bybit disconnected, stale or missing heartbeat evidence stays UNKNOWN
+ok 244 - Bybit disconnected, stale or missing heartbeat evidence stays UNKNOWN
+  ---
+  duration_ms: 1.801073
+  type: 'test'
+  ...
+# Subtest: an old Bybit snapshot stays UNKNOWN during a fresh but slow report collection
+ok 245 - an old Bybit snapshot stays UNKNOWN during a fresh but slow report collection
+  ---
+  duration_ms: 0.670667
+  type: 'test'
+  ...
+# Subtest: Bybit complete flags require actual acknowledged-session bounds for every minute
+ok 246 - Bybit complete flags require actual acknowledged-session bounds for every minute
+  ---
+  duration_ms: 2.040503
+  type: 'test'
+  ...
+# Subtest: Bybit pongs or connected status cannot replace an advancing trade-event watermark
+ok 247 - Bybit pongs or connected status cannot replace an advancing trade-event watermark
+  ---
+  duration_ms: 0.795785
+  type: 'test'
+  ...
+# Subtest: Bybit event time cannot run ahead of its last received message despite a fresh saved snapshot
+ok 248 - Bybit event time cannot run ahead of its last received message despite a fresh saved snapshot
+  ---
+  duration_ms: 0.969125
+  type: 'test'
+  ...
+# Subtest: Bybit venue trade time must agree with the collector watermark and cannot be omitted
+ok 249 - Bybit venue trade time must agree with the collector watermark and cannot be omitted
+  ---
+  duration_ms: 0.725849
+  type: 'test'
+  ...
+# Subtest: Bybit healthy stored-snapshot evidence cannot coexist with a reported source HTTP failure
+ok 250 - Bybit healthy stored-snapshot evidence cannot coexist with a reported source HTTP failure
+  ---
+  duration_ms: 0.465228
+  type: 'test'
+  ...
+# Subtest: Bybit historical reason codes alone do not invalidate covered minutes after the reported end
+ok 251 - Bybit historical reason codes alone do not invalidate covered minutes after the reported end
+  ---
+  duration_ms: 0.492298
+  type: 'test'
+  ...
+# Subtest: Bybit collector behind the common end cannot validate the current minute
+ok 252 - Bybit collector behind the common end cannot validate the current minute
+  ---
+  duration_ms: 0.428984
+  type: 'test'
+  ...
+# Subtest: Bybit missing, duplicated or unordered minute evidence cannot prove continuous collection
+ok 253 - Bybit missing, duplicated or unordered minute evidence cannot prove continuous collection
+  ---
+  duration_ms: 1.241603
+  type: 'test'
+  ...
+# Subtest: Bybit warmup and interrupted minute cannot be hidden behind COMPLETE windows
+ok 254 - Bybit warmup and interrupted minute cannot be hidden behind COMPLETE windows
+  ---
+  duration_ms: 1.292739
+  type: 'test'
+  ...
+# Subtest: Bybit full minute with a recorded gap is a contradictory claim
+ok 255 - Bybit full minute with a recorded gap is a contradictory claim
+  ---
+  duration_ms: 0.514121
+  type: 'test'
+  ...
+# Subtest: a naturally incomplete Bybit collector after warmup remains UNKNOWN
+ok 256 - a naturally incomplete Bybit collector after warmup remains UNKNOWN
+  ---
+  duration_ms: 0.496515
+  type: 'test'
+  ...
+# Subtest: aggregate available counts, direction counts, membership and CVD are independently recomputed
+ok 257 - aggregate available counts, direction counts, membership and CVD are independently recomputed
+  ---
+  duration_ms: 3.655196
+  type: 'test'
+  ...
+# Subtest: USD and USDT quote totals must remain separate and keep their correct constituent venues
+ok 258 - USD and USDT quote totals must remain separate and keep their correct constituent venues
+  ---
+  duration_ms: 1.669175
+  type: 'test'
+  ...
+# Subtest: a four-venue unanimous result cannot claim all-five agreement
+ok 259 - a four-venue unanimous result cannot claim all-five agreement
+  ---
+  duration_ms: 0.595794
+  type: 'test'
+  ...
+# Subtest: non-object payloads and missing top-level evidence fail closed without throwing
+ok 260 - non-object payloads and missing top-level evidence fail closed without throwing
+  ---
+  duration_ms: 0.252008
+  type: 'test'
+  ...
+# Subtest: Japanese text exposes UNKNOWN, the two windows and five exchange names for phone review
+ok 261 - Japanese text exposes UNKNOWN, the two windows and five exchange names for phone review
+  ---
+  duration_ms: 1.256906
+  type: 'test'
+  ...
+# {"event":"persistence_degraded","reason":"redis_quota_exhausted","mode":"watchrank","coinCount":18,"quotaCircuitOpen":true,"error":"Error: Redis 400: {\\"error\\":\\"ERR max requests limit exceeded. Limit: 500000, Usage: 500000.\\"}"}
+# {"event":"persistence_degraded","reason":"redis_quota_exhausted","mode":"watchrank","coinCount":18,"quotaCircuitOpen":true,"error":"Error: Redis request skipped during quota cooldown: max requests limit exceeded"}
+# {"event":"persistence_degraded","reason":"redis_quota_exhausted","mode":"persistence","coinCount":5,"quotaCircuitOpen":true,"error":"Error: Redis request skipped during quota cooldown: max requests limit exceeded"}
+# {"event":"snapshot_skipped","reason":"redis_quota_exhausted","retryable":false,"error":"Error: Redis 400: {\\"error\\":\\"ERR max requests limit exceeded. Limit: 500000, Usage: 500000.\\"}"}
+# Subtest: daytrade efficiency invariants
+ok 262 - daytrade efficiency invariants
+  ---
+  duration_ms: 14494.02949
+  type: 'test'
+  ...
+# Subtest: groups split fills into one explicit campaign and computes actual costs once
+ok 263 - groups split fills into one explicit campaign and computes actual costs once
+  ---
+  duration_ms: 2.342706
+  type: 'test'
+  ...
+# Subtest: does not reuse displayed fill PnL or subtract its embedded entry fee again
+ok 264 - does not reuse displayed fill PnL or subtract its embedded entry fee again
+  ---
+  duration_ms: 0.416475
+  type: 'test'
+  ...
+# Subtest: preserves the explicit strategy horizon instead of inferring it from hold time
+ok 265 - preserves the explicit strategy horizon instead of inferring it from hold time
+  ---
+  duration_ms: 0.296004
+  type: 'test'
+  ...
+# Subtest: keeps unknown funding and order state incomplete instead of assuming zero or canceled
+ok 266 - keeps unknown funding and order state incomplete instead of assuming zero or canceled
+  ---
+  duration_ms: 0.31359
+  type: 'test'
+  ...
+# Subtest: rejects duplicate fills, over-closes, and entry fills after closing begins
+ok 267 - rejects duplicate fills, over-closes, and entry fills after closing begins
+  ---
+  duration_ms: 0.71971
+  type: 'test'
+  ...
+# Subtest: keeps the reported NEAR ladder unknown when order quantities and stop coverage are unverified
+ok 268 - keeps the reported NEAR ladder unknown when order quantities and stop coverage are unverified
+  ---
+  duration_ms: 1.007331
+  type: 'test'
+  ...
+# Subtest: separates a complete ladder margin cap from stop-loss risk and detects post-stop re-entry
+ok 269 - separates a complete ladder margin cap from stop-loss risk and detects post-stop re-entry
+  ---
+  duration_ms: 0.415183
+  type: 'test'
+  ...
+# Subtest: does not publish max loss when the stop cannot cover the complete ladder
+ok 270 - does not publish max loss when the stop cannot cover the complete ladder
+  ---
+  duration_ms: 0.289064
+  type: 'test'
+  ...
+# Subtest: library handler is POST-only and the existing decision endpoint exposes an opt-in mode
+ok 271 - library handler is POST-only and the existing decision endpoint exposes an opt-in mode
+  ---
+  duration_ms: 0.858078
+  type: 'test'
+  ...
+1..271
+# tests 304
+# suites 0
+# pass 304
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22322.083642

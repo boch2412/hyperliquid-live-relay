@@ -261,13 +261,21 @@ export function createBybitBuffer({
     const output = [];
     for (let startMs = fromMs; startMs < asOfMs; startMs += MINUTE_MS) {
       const bad = invalidMinutes.get(startMs);
-      const covered = sessions.some((session) => session.startMs <= startMs && session.endMs >= startMs + MINUTE_MS);
+      const coveringSession = sessions.find((session) => session.startMs <= startMs && session.endMs >= startMs + MINUTE_MS);
+      const covered = coveringSession !== undefined;
       const watermarked = lastEventAtMs !== null && lastEventAtMs >= startMs + MINUTE_MS;
       const complete = covered && watermarked && !bad && startMs >= minute(generatedAtMs - retentionMs);
-      if (!covered) reasons.add('MISSING_COVERAGE');
-      if (!watermarked) reasons.add('EVENT_WATERMARK_BEHIND');
-      if (bad) for (const reason of bad) reasons.add(reason);
-      output.push({ ...(buckets.get(startMs) || blankBucket(startMs)), complete });
+      const minuteReasons = new Set();
+      if (!covered) minuteReasons.add('MISSING_COVERAGE');
+      if (!watermarked) minuteReasons.add('EVENT_WATERMARK_BEHIND');
+      if (bad) for (const reason of bad) minuteReasons.add(reason);
+      if (startMs < minute(generatedAtMs - retentionMs)) minuteReasons.add('OUTSIDE_RETENTION');
+      for (const reason of minuteReasons) reasons.add(reason);
+      // Add evidence for independent validation; the completeness rule above is unchanged.
+      output.push({ ...(buckets.get(startMs) || blankBucket(startMs)), complete,
+        coverageStartMs: coveringSession?.startMs ?? null,
+        coverageEndMs: coveringSession?.endMs ?? null,
+        reasonCodes: [...minuteReasons].sort() });
     }
     for (const event of events) if (event.atMs >= fromMs) reasons.add(event.reason);
     if (!socketConnected) reasons.add('DISCONNECTED');
@@ -280,6 +288,7 @@ export function createBybitBuffer({
       generatedAtMs,
       asOfMs,
       lastEventAtMs,
+      lastReceiptAtMs,
       connected: socketConnected && acknowledged,
       buckets: output,
       reasonCodes: [...reasons].sort(),
@@ -331,6 +340,10 @@ export function validateBybitSnapshot(value) {
       || typeof value.connected !== 'boolean' || !Array.isArray(value.buckets) || value.buckets.length !== 60
       || !Array.isArray(value.reasonCodes) || value.reasonCodes.length > 64
       || value.reasonCodes.some((reason) => typeof reason !== 'string' || !/^[A-Z_]{1,64}$/.test(reason))) fail();
+  // Optional for rolling compatibility with snapshots from the previous worker.
+  // A strict verifier treats their absence as UNKNOWN, never as successful proof.
+  if (Object.hasOwn(value, 'lastReceiptAtMs') && value.lastReceiptAtMs !== null &&
+      (!isTime(value.lastReceiptAtMs) || value.lastReceiptAtMs > value.generatedAtMs)) fail();
   for (let index = 0; index < value.buckets.length; index += 1) {
     const bucket = value.buckets[index];
     if (!bucket || bucket.startMs !== value.asOfMs - HOUR_MS + index * MINUTE_MS
@@ -339,6 +352,17 @@ export function validateBybitSnapshot(value) {
         || (bucket.buyBase === 0) !== (bucket.buyQuote === 0)
         || (bucket.sellBase === 0) !== (bucket.sellQuote === 0)
         || (bucket.tradeCount === 0) !== (bucket.buyBase + bucket.sellBase === 0)) fail();
+    if (Object.hasOwn(bucket, 'reasonCodes') && (!Array.isArray(bucket.reasonCodes)
+        || bucket.reasonCodes.length > 64
+        || bucket.reasonCodes.some((reason) => typeof reason !== 'string' || !/^[A-Z_]{1,64}$/.test(reason))
+        || (bucket.complete && bucket.reasonCodes.length))) fail();
+    if (Object.hasOwn(bucket, 'coverageStartMs') || Object.hasOwn(bucket, 'coverageEndMs')) {
+      const missing = bucket.coverageStartMs === null && bucket.coverageEndMs === null;
+      if (!missing && (!isTime(bucket.coverageStartMs) || !isTime(bucket.coverageEndMs)
+          || bucket.coverageStartMs > bucket.coverageEndMs || bucket.coverageEndMs > value.generatedAtMs)) fail();
+      if (bucket.complete && (missing || bucket.coverageStartMs > bucket.startMs
+          || bucket.coverageEndMs < bucket.startMs + MINUTE_MS)) fail();
+    }
   }
   return value;
 }
@@ -359,10 +383,15 @@ export async function readBybitSnapshot({ request, deadlineMs, env = process.env
     if (data.result === null) return null;
     if (typeof data.result !== 'string') throw new Error('BYBIT_SNAPSHOT_SCHEMA_INVALID');
     return validateBybitSnapshot(JSON.parse(data.result));
-  } catch {
+  } catch (cause) {
     // Never propagate a bearer token, response body, or configured storage URL.
     const error = new Error('BYBIT_STORAGE_READ_FAILED');
     error.code = 'BYBIT_STORAGE_READ_FAILED';
+    const allowed = new Set(['TIMEOUT', 'DEADLINE_EXCEEDED', 'HTTP_ERROR', 'RATE_LIMITED',
+      'FETCH_FAILED', 'NETWORK_ERROR', 'INVALID_JSON', 'BYBIT_STORAGE_RESPONSE_INVALID', 'BYBIT_SNAPSHOT_SCHEMA_INVALID']);
+    const code = typeof cause?.code === 'string' ? cause.code : cause?.message;
+    error.diagnostic = { code: allowed.has(code) ? code : 'STORAGE_READ_FAILED',
+      ...(Number.isInteger(cause?.status) && cause.status >= 100 && cause.status <= 599 ? { status: cause.status } : {}) };
     throw error;
   }
 }

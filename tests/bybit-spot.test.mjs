@@ -64,7 +64,8 @@ test('Bybit taker buy/sell normalization uses every trade ID, including repeated
   assert.deepEqual(h.buffer.ingest(frame(trade('a', h.time), trade('b', h.time, 'Sell', '0.1'))), { accepted: 0, duplicates: 2, invalid: 0 });
   h.advance(START + MINUTE);
   const bucket = h.snapshot(START + MINUTE).buckets.at(-1);
-  assert.deepEqual(bucket, { startMs: START, buyBase: 0.25, sellBase: 0.1, buyQuote: 25000, sellQuote: 10000, tradeCount: 2, complete: true });
+  assert.deepEqual(bucket, { startMs: START, buyBase: 0.25, sellBase: 0.1, buyQuote: 25000, sellQuote: 10000,
+    tradeCount: 2, complete: true, coverageStartMs: START, coverageEndMs: START + MINUTE + 5_000, reasonCodes: [] });
 });
 
 test('a trade snapshot without acknowledged coverage cannot make complete 15m or 1h totals', () => {

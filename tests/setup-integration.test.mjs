@@ -74,7 +74,13 @@ function legacyResult(result) {
 }
 
 test("removing only the marked display additions reproduces the exact current-main rank source", () => {
-  const normalized = legacySource.split("\n").filter(line => line.trim()).map(line => line.trimEnd()).join("\n");
+  // The optional independent spot-verification view was added after this pinned
+  // setup baseline. Strip only its one marked block; keep the original digest.
+  assert.equal((legacySource.match(/\/\/ BEGIN BTC SPOT STRICT VERIFICATION/g) ?? []).length, 1);
+  const beforeStrictView = legacySource.replace(
+    /^\/\/ BEGIN BTC SPOT STRICT VERIFICATION[\s\S]*?^\/\/ END BTC SPOT STRICT VERIFICATION\r?\n?/gm, ""
+  );
+  const normalized = beforeStrictView.split("\n").filter(line => line.trim()).map(line => line.trimEnd()).join("\n");
   assert.equal(createHash("sha256").update(normalized).digest("hex"), "ee9df2f05f585b561f00de65a0553ec13ad08fcbdd20e62bedaba64556eab741");
 });
 
