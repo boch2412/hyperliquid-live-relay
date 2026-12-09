@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "input": "docs/validation/setup-sequential-research-2026-12-09.json",
+  "checks": {
+    "rawCounts": 324,
+    "baselineComponents": 16,
+    "reasons": 6,
+    "referenceOutcomes": 3,
+    "priceOnlySignals": 10,
+    "methodSummaries": 252,
+    "lagValues": 69
+  },
+  "notes": [
+    "All 9 candidate raw counts and per-coin counts match the saved prior validation.",
+    "Baseline component counts and reasons match independent full-period replay.",
+    "All 3 reference forward outcomes and candidate price-only outcomes match the saved prior validation exactly.",
+    "All 63 method combinations have zero emitted signals in training and holdout, and metrics correctly remain UNKNOWN.",
+    "All 60-minute component lags and 240-minute full-volume lags match independent candle-availability-time audit."
+  ]
+}

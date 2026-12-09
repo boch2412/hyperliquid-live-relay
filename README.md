@@ -29,3 +29,22 @@ UNKNOWN handling, strategy compatibility, rate limits, and regression tests.
 - [EMA integration and release verification](docs/btc-spot-release-2026-12-05.md)
 
 Existing EMA analytics, ranking criteria and trading gates are preserved.
+
+## Offline EMA confirmation research
+
+Replay the saved completed candles with:
+
+```bash
+npm run setup:sequential -- --input data/setup-history-2026-12-06.json.gz --output result.json --markdown report.md
+```
+
+This compares simultaneous confirmation with price-first and volume-first waits
+of 15, 30, and 60 minutes across the nine existing research threshold settings.
+It makes no exchange requests and is not imported by the trading API.
+
+- [Japanese findings and full comparison](docs/setup-sequential-research-2026-12-09.md)
+- [Reproducible results and evidence counts](docs/validation/setup-sequential-research-2026-12-09.json)
+- [Implementation and regression verification](docs/validation/setup-sequential-verification-2026-12-09.md)
+
+Insufficient samples and the previously inspected holdout remain `UNKNOWN`;
+an exit code of 2 means research execution completed with insufficient evidence.

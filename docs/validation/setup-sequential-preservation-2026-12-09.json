@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "baselineCommit": "aba37cb4e2dc2579a0e4fa97d7d0cc69b3567471",
+  "checkedFiles": 30,
+  "files": [
+    {
+      "path": "api/decision-log.js",
+      "sha256": "511dd8c3e10eaf1084c657a4322f5463e05a324676a488be776438becaa76ddf",
+      "unchanged": true
+    },
+    {
+      "path": "api/decision.js",
+      "sha256": "026f444d3ecf94988f665b52341632a6389b23bcca287c697a2c2916703b9057",
+      "unchanged": true
+    },
+    {
+      "path": "api/health.js",
+      "sha256": "2485f94d2d7115e16dff35e01c1b4687a151544091767bda057bffc8eb318a06",
+      "unchanged": true
+    },
+    {
+      "path": "api/history.js",
+      "sha256": "19e320cc46ed83766c248b09fece6c77d3850c498d9df427c7a9969f645cf712",
+      "unchanged": true
+    },
+    {
+      "path": "api/intel.js",
+      "sha256": "fcf6cdea6d933088118ce1d36c086d0d15750392c13c17b0d6f9e36bd32a4b82",
+      "unchanged": true
+    },
+    {
+      "path": "api/persist.js",
+      "sha256": "05dc11034c6d6d0e2e5743f298dd98f8e624c258f6d701dacc04c82191d1743a",
+      "unchanged": true
+    },
+    {
+      "path": "api/persistence.js",
+      "sha256": "c98ba2c94f0a024023bf037e5db2fbb2197ddd87bbdd56ee0847e1c16e6da4a6",
+      "unchanged": true
+    },
+    {
+      "path": "api/plan.js",
+      "sha256": "137955b04f3c2e25711c3f6a42f6ca715340417f41f809dc3cab39bfd607718a",
+      "unchanged": true
+    },
+    {
+      "path": "api/quote.js",
+      "sha256": "f763aa6b25da6ebb1b0e8a39b983db6cdbb6de2f24dc837371c4bfc2c0a78f7c",
+      "unchanged": true
+    },
+    {
+      "path": "api/rank.js",
+      "sha256": "f3e23bd2844894fbb72f8fc25d5647af88834cbaba8241bf6c31844efe9ff95b",
+      "unchanged": true
+    },
+    {
+      "path": "api/setup-validation.js",
+      "sha256": "6fd3c0ab8a0dfdff5f9a252395d8deb4ce3c6607553c37bc5f2b94e48c04502e",
+      "unchanged": true
+    },
+    {
+      "path": "api/signal.js",
+      "sha256": "a4412483102b3a756c3f559656e77c751ba5f080d0dc73ba9eabed2ca1bff7c9",
+      "unchanged": true
+    },
+    {
+      "path": "api/snapshot.js",
+      "sha256": "9117bbd0700b8c6842dbf2d8883048a15579ae991c0b784b805ca1a7bdbe863d",
+      "unchanged": true
+    },
+    {
+      "path": "data/setup-history-2026-12-06.json.gz",
+      "sha256": "e63d9191f1400aa493f95e5e06f783bebff8dc6321e97b54f151aac2301d53e2",
+      "unchanged": true
+    },
+    {
+      "path": "data/setup-validation-2026-12-06.json",
+      "sha256": "a95bbf2535fa1be88b219397f2cdd09b04ddd5a90200b90648edf8165939b871",
+      "unchanged": true
+    },
+    {
+      "path": "lib/bybit-spot.js",
+      "sha256": "0a32eef9952ee337a548da7615cc160cf439545e721f5fb01bcaeb17fd072ca4",
+      "unchanged": true
+    },
+    {
+      "path": "lib/ema-analysis.js",
+      "sha256": "5286d90cc8f4a20417cff9305df52aac2753b6e7a8686879b561b2b4ec95cbc3",
+      "unchanged": true
+    },
+    {
+      "path": "lib/setup-analysis.js",
+      "sha256": "6d16a8d9dd1aaef7ebc93cb10f77ba1dd7118313cef574a4685feac8ced73e06",
+      "unchanged": true
+    },
+    {
+      "path": "lib/setup-validation-report.js",
+      "sha256": "894c8ab263e28fe62cbf727928863d3e0d5278ec9930789c2e61c6eb3585ae2c",
+      "unchanged": true
+    },
+    {
+      "path": "lib/setup-validation.js",
+      "sha256": "efc60e806328ad2728486663b5a1d4a79d8a4db91884f34d1b48ca318a6f8683",
+      "unchanged": true
+    },
+    {
+      "path": "lib/spot-flow.js",
+      "sha256": "3f832f610e551b60710ba50bf46300394315d6a49ef67ceeaa9567c7569c64e9",
+      "unchanged": true
+    },
+    {
+      "path": "lib/spot-transport.js",
+      "sha256": "9af6ae8c9ea41dca78d8308b2931c3814f6f288a024dcbc94e27f9802c08e3d4",
+      "unchanged": true
+    },
+    {
+      "path": "lib/spot-verification.js",
+      "sha256": "d80caf256efa736980a0970a638934c6bb55901b5b9c4ef48483c14a78a94788",
+      "unchanged": true
+    },
+    {
+      "path": "lib/trade-campaign.js",
+      "sha256": "1c6d41214d1aeaf397d1bd4dba991639ff9be1a8522289036d090177393df4cd",
+      "unchanged": true
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "9d31a7b8488ccd37632921bc4521179cbf8477ac2fafba02265970a6a141552f",
+      "unchanged": true
+    },
+    {
+      "path": "workers/bybit/Dockerfile",
+      "sha256": "bc7e9ba5999a63bfb7ae83b68c580f24a09d6a861109fe4b2dd0f6b8d77444de",
+      "unchanged": true
+    },
+    {
+      "path": "workers/bybit/lib/bybit-spot.js",
+      "sha256": "da4b9080b82f7d66f651a3447cdfaa32770a8cdb41eaad11915ca541c9211461",
+      "unchanged": true
+    },
+    {
+      "path": "workers/bybit/lib/spot-transport.js",
+      "sha256": "901de1f8749e6667cac76fb1eb04ec23ce48fed5ec92daf7342807afde051492",
+      "unchanged": true
+    },
+    {
+      "path": "workers/bybit/package.json",
+      "sha256": "589da227e85b35ac16f19f6b01af328160dd34f82b3b3333cf460589e2f44407",
+      "unchanged": true
+    },
+    {
+      "path": "workers/bybit/scripts/collect-bybit-spot.mjs",
+      "sha256": "18d823882f8437c84a581d9a9ff00b3014be4e3879379b7778efd785f9b81b62",
+      "unchanged": true
+    }
+  ],
+  "scope": "All tracked API, analysis, data, worker and Vercel configuration files from the baseline are byte-identical."
+}

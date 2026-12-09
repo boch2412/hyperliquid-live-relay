@@ -9,7 +9,8 @@
     "spot:verify": "node scripts/verify-btc-spot.mjs",
     "spot:bybit": "node scripts/collect-bybit-spot.mjs",
     "setup:collect": "node scripts/collect-setup-history.mjs",
-    "setup:validate": "node scripts/validate-setup-history.mjs"
+    "setup:validate": "node scripts/validate-setup-history.mjs",
+    "setup:sequential": "node scripts/research-setup-sequential.mjs"
   },
   "engines": {
     "node": "22.x"
