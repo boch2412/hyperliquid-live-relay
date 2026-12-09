@@ -403,13 +403,18 @@ function dexNames(resp) {
 }
 
 async function resolveMarket(coin) {
+  // A qualified name identifies a venue, not just an underlying asset.
+  // Keep the legacy native-first search only for unqualified requests.
+  const requestedDex = coin.includes(":")
+    ? coin.split(":")[0].toLowerCase()
+    : null;
   const native = parseMetaCtx(
     (await postMarketInfo({ type: "metaAndAssetCtxs" })).data
   );
 
-  let i = native.universe.findIndex((u) =>
-    sameCoin(u?.name, coin)
-  );
+  let i = requestedDex === null
+    ? native.universe.findIndex((u) => sameCoin(u?.name, coin))
+    : -1;
 
   if (i >= 0) {
     return {
@@ -427,7 +432,8 @@ async function resolveMarket(coin) {
 
   const ordered = [
     ...new Set(["xyz", ...dexNames(dexResp)]),
-  ].filter(Boolean);
+  ].filter((dex) => dex &&
+    (requestedDex === null || dex.toLowerCase() === requestedDex));
 
   for (const dex of ordered) {
     try {
@@ -440,9 +446,14 @@ async function resolveMarket(coin) {
         ).data
       );
 
-      i = parsed.universe.findIndex((u) =>
-        sameCoin(u?.name, coin)
-      );
+      i = parsed.universe.findIndex((u) => {
+        const name = String(u?.name || "");
+        const qualified = name.includes(":") ? name : `${dex}:${name}`;
+        return qualified.split(":")[0].toLowerCase() === dex.toLowerCase() &&
+          (requestedDex === null
+            ? sameCoin(name, coin)
+            : qualified.toUpperCase() === coin.toUpperCase());
+      });
 
       if (i >= 0) {
         const rawName =
