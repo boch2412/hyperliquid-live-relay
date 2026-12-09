@@ -2208,7 +2208,7 @@ async function verifySignalMarketMetadataCacheForWindow() {
   assert.equal(dram.statusCode, 200);
   assert.equal(mu.body.live, true);
   assert.equal(dram.body.live, true);
-  assert.equal(calls.nativeMeta, 1);
+  assert.equal(calls.nativeMeta, 0);
   assert.equal(calls.perpDexs, 1);
   assert.equal(calls.dexMeta, 1);
   assert.equal(calls.l2Book, 2);
@@ -2222,7 +2222,7 @@ async function verifySignalMarketMetadataCacheForWindow() {
   );
 
   assert.equal(repeated.statusCode, 200);
-  assert.equal(calls.nativeMeta, 1);
+  assert.equal(calls.nativeMeta, 0);
   assert.equal(calls.perpDexs, 1);
   assert.equal(calls.dexMeta, 1);
   assert.equal(calls.l2Book, 3);

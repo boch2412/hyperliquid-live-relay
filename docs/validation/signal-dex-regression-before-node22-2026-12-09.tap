@@ -1,0 +1,473 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: qualified market resolution is independent of native metadata
+    # Subtest: cold explicit lookup uses two metadata calls and eight total calls with qualified analysis
+    not ok 1 - cold explicit lookup uses two metadata calls and eight total calls with qualified analysis
+      ---
+      duration_ms: 1639.506802
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:155:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+
+          [
+            {
+        +     type: 'metaAndAssetCtxs'
+        +   },
+        +   {
+              type: 'perpDexs'
+            },
+            {
+              dex: 'flx',
+              type: 'metaAndAssetCtxs'
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          type: 'perpDexs'
+        1:
+          type: 'metaAndAssetCtxs'
+          dex: 'flx'
+      actual:
+        0:
+          type: 'metaAndAssetCtxs'
+        1:
+          type: 'perpDexs'
+        2:
+          type: 'metaAndAssetCtxs'
+          dex: 'flx'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:160:14
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:156:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:155:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: native 503 failure cannot block an explicit DEX or consume its request budget
+    not ok 2 - native 503 failure cannot block an explicit DEX or consume its request budget
+      ---
+      duration_ms: 205.647705
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:170:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+
+        500 !== 200
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        assertLive (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:39:10)
+        withMarket.timeoutMs (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:186:9)
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:171:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:170:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: native 429 failure cannot block an explicit DEX or consume its request budget
+    not ok 3 - native 429 failure cannot block an explicit DEX or consume its request budget
+      ---
+      duration_ms: 1813.47174
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:170:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+
+        500 !== 200
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        assertLive (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:39:10)
+        withMarket.timeoutMs (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:186:9)
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:171:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:170:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: native network failure cannot block an explicit DEX or consume its request budget
+    not ok 4 - native network failure cannot block an explicit DEX or consume its request budget
+      ---
+      duration_ms: 205.104318
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:170:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+
+        500 !== 200
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        assertLive (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:39:10)
+        withMarket.timeoutMs (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:186:9)
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:171:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:170:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: native timeout failure cannot block an explicit DEX or consume its request budget
+    not ok 5 - native timeout failure cannot block an explicit DEX or consume its request budget
+      ---
+      duration_ms: 228.669057
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:170:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+
+        500 !== 200
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        assertLive (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:39:10)
+        withMarket.timeoutMs (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:186:9)
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:171:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:170:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: requested DEX failure remains unresolved without fallback and can recover immediately
+    not ok 6 - requested DEX failure remains unresolved without fallback and can recover immediately
+      ---
+      duration_ms: 406.746048
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:195:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+
+          [
+            {
+        +     type: 'metaAndAssetCtxs'
+        +   },
+        +   {
+              type: 'perpDexs'
+            },
+            {
+              dex: 'xyz',
+              type: 'metaAndAssetCtxs'
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          type: 'perpDexs'
+        1:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+      actual:
+        0:
+          type: 'metaAndAssetCtxs'
+        1:
+          type: 'perpDexs'
+        2:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:199:14
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:196:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:195:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: DEX 429 exhaustion retains four retries, no fallback, and no failure cache
+    not ok 7 - DEX 429 exhaustion retains four retries, no fallback, and no failure cache
+      ---
+      duration_ms: 1208.764868
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:210:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+
+          [
+            {
+        +     type: 'metaAndAssetCtxs'
+        +   },
+        +   {
+              type: 'perpDexs'
+            },
+            {
+              dex: 'xyz',
+              type: 'metaAndAssetCtxs'
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          type: 'perpDexs'
+        1:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+        2:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+        3:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+        4:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+        5:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+      actual:
+        0:
+          type: 'metaAndAssetCtxs'
+        1:
+          type: 'perpDexs'
+        2:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+        3:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+        4:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+        5:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+        6:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:214:14
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:211:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:210:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: unqualified native priority keeps one metadata call and seven total calls
+    ok 8 - unqualified native priority keeps one metadata call and seven total calls
+      ---
+      duration_ms: 1216.229611
+      type: 'test'
+      ...
+    # Subtest: unqualified native miss retains discovery order and prefix-free DEX metadata support
+    ok 9 - unqualified native miss retains discovery order and prefix-free DEX metadata support
+      ---
+      duration_ms: 1621.190159
+      type: 'test'
+      ...
+    # Subtest: concurrent and repeated explicit requests share metadata and confirmed candle fetches
+    not ok 10 - concurrent and repeated explicit requests share metadata and confirmed candle fetches
+      ---
+      duration_ms: 2385.634281
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:251:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+
+          [
+            {
+        +     type: 'metaAndAssetCtxs'
+        +   },
+        +   {
+              type: 'perpDexs'
+            },
+            {
+              dex: 'xyz',
+              type: 'metaAndAssetCtxs'
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          type: 'perpDexs'
+        1:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+      actual:
+        0:
+          type: 'metaAndAssetCtxs'
+        1:
+          type: 'perpDexs'
+        2:
+          type: 'metaAndAssetCtxs'
+          dex: 'xyz'
+      operator: 'deepStrictEqual'
+      stack: |-
+        withMarket.delayMs (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:255:14)
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:252:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:251:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: explicit metadata and EMA caches stay valid through 7999ms and expire at 8000ms
+    not ok 11 - explicit metadata and EMA caches stay valid through 7999ms and expire at 8000ms
+      ---
+      duration_ms: 1619.395366
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:271:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+
+        9 !== 8
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 8
+      actual: 9
+      operator: 'strictEqual'
+      stack: |-
+        file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:274:14
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:272:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:271:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: native and two DEX caches keep same-name prices and candle namespaces separate
+    ok 12 - native and two DEX caches keep same-name prices and candle namespaces separate
+      ---
+      duration_ms: 4631.52592
+      type: 'test'
+      ...
+    # Subtest: an undiscovered explicit DEX stays unresolved without querying native or other DEX metadata
+    not ok 13 - an undiscovered explicit DEX stays unresolved without querying native or other DEX metadata
+      ---
+      duration_ms: 204.060237
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:309:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+
+          [
+            {
+        +     type: 'metaAndAssetCtxs'
+        +   },
+        +   {
+              type: 'perpDexs'
+            }
+          ]
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          type: 'perpDexs'
+      actual:
+        0:
+          type: 'metaAndAssetCtxs'
+        1:
+          type: 'perpDexs'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:312:14
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:310:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:309:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: DEX-list failure retains its existing error behavior without requesting native metadata
+    not ok 14 - DEX-list failure retains its existing error behavior without requesting native metadata
+      ---
+      duration_ms: 204.027978
+      type: 'test'
+      location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:316:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+
+          [
+            {
+        +     type: 'metaAndAssetCtxs'
+        +   },
+        +   {
+              type: 'perpDexs'
+            }
+          ]
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          type: 'perpDexs'
+      actual:
+        0:
+          type: 'metaAndAssetCtxs'
+        1:
+          type: 'perpDexs'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:324:14
+        async withMarket (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:137:5)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:317:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:316:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..14
+not ok 1 - qualified market resolution is independent of native metadata
+  ---
+  duration_ms: 17595.592865
+  type: 'test'
+  location: '/workspace/scratch/88b88a3bf20f/relay-baseline/tests/signal-market-dependency.test.mjs:154:1'
+  failureType: 'subtestsFailed'
+  error: '11 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 15
+# suites 0
+# pass 3
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17703.168826

@@ -1,0 +1,105 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: qualified market resolution is independent of native metadata
+    # Subtest: cold explicit lookup uses two metadata calls and eight total calls with qualified analysis
+    ok 1 - cold explicit lookup uses two metadata calls and eight total calls with qualified analysis
+      ---
+      duration_ms: 1431.596446
+      type: 'test'
+      ...
+    # Subtest: native 503 failure cannot block an explicit DEX or consume its request budget
+    ok 2 - native 503 failure cannot block an explicit DEX or consume its request budget
+      ---
+      duration_ms: 1632.13278
+      type: 'test'
+      ...
+    # Subtest: native 429 failure cannot block an explicit DEX or consume its request budget
+    ok 3 - native 429 failure cannot block an explicit DEX or consume its request budget
+      ---
+      duration_ms: 2420.6808
+      type: 'test'
+      ...
+    # Subtest: native network failure cannot block an explicit DEX or consume its request budget
+    ok 4 - native network failure cannot block an explicit DEX or consume its request budget
+      ---
+      duration_ms: 1617.662438
+      type: 'test'
+      ...
+    # Subtest: native timeout failure cannot block an explicit DEX or consume its request budget
+    ok 5 - native timeout failure cannot block an explicit DEX or consume its request budget
+      ---
+      duration_ms: 1619.290048
+      type: 'test'
+      ...
+    # Subtest: requested DEX failure remains unresolved without fallback and can recover immediately
+    ok 6 - requested DEX failure remains unresolved without fallback and can recover immediately
+      ---
+      duration_ms: 1613.930662
+      type: 'test'
+      ...
+    # Subtest: DEX 429 exhaustion retains four retries, no fallback, and no failure cache
+    ok 7 - DEX 429 exhaustion retains four retries, no fallback, and no failure cache
+      ---
+      duration_ms: 2423.999343
+      type: 'test'
+      ...
+    # Subtest: unqualified native priority keeps one metadata call and seven total calls
+    ok 8 - unqualified native priority keeps one metadata call and seven total calls
+      ---
+      duration_ms: 1213.87221
+      type: 'test'
+      ...
+    # Subtest: unqualified native miss retains discovery order and prefix-free DEX metadata support
+    ok 9 - unqualified native miss retains discovery order and prefix-free DEX metadata support
+      ---
+      duration_ms: 1620.054103
+      type: 'test'
+      ...
+    # Subtest: concurrent and repeated explicit requests share metadata and confirmed candle fetches
+    ok 10 - concurrent and repeated explicit requests share metadata and confirmed candle fetches
+      ---
+      duration_ms: 2610.320052
+      type: 'test'
+      ...
+    # Subtest: explicit metadata and EMA caches stay valid through 7999ms and expire at 8000ms
+    ok 11 - explicit metadata and EMA caches stay valid through 7999ms and expire at 8000ms
+      ---
+      duration_ms: 3427.435542
+      type: 'test'
+      ...
+    # Subtest: native and two DEX caches keep same-name prices and candle namespaces separate
+    ok 12 - native and two DEX caches keep same-name prices and candle namespaces separate
+      ---
+      duration_ms: 4647.056909
+      type: 'test'
+      ...
+    # Subtest: an undiscovered explicit DEX stays unresolved without querying native or other DEX metadata
+    ok 13 - an undiscovered explicit DEX stays unresolved without querying native or other DEX metadata
+      ---
+      duration_ms: 2.135408
+      type: 'test'
+      ...
+    # Subtest: DEX-list failure retains its existing error behavior without requesting native metadata
+    ok 14 - DEX-list failure retains its existing error behavior without requesting native metadata
+      ---
+      duration_ms: 1.549935
+      type: 'test'
+      ...
+    1..14
+ok 1 - qualified market resolution is independent of native metadata
+  ---
+  duration_ms: 26310.760686
+  type: 'test'
+  ...
+1..1
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26419.320477

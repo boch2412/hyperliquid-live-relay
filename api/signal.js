@@ -408,22 +408,23 @@ async function resolveMarket(coin) {
   const requestedDex = coin.includes(":")
     ? coin.split(":")[0].toLowerCase()
     : null;
-  const native = parseMetaCtx(
-    (await postMarketInfo({ type: "metaAndAssetCtxs" })).data
-  );
+  if (requestedDex === null) {
+    // Explicit DEX requests do not use native metadata and must not depend
+    // on its availability, retries, or timeout before searching their venue.
+    const native = parseMetaCtx(
+      (await postMarketInfo({ type: "metaAndAssetCtxs" })).data
+    );
+    const i = native.universe.findIndex((u) => sameCoin(u?.name, coin));
 
-  let i = requestedDex === null
-    ? native.universe.findIndex((u) => sameCoin(u?.name, coin))
-    : -1;
-
-  if (i >= 0) {
-    return {
-      dex: "",
-      universeIndex: i,
-      ctxs: native.ctxs,
-      assetName: native.universe[i]?.name,
-      bookCoin: baseName(native.universe[i]?.name),
-    };
+    if (i >= 0) {
+      return {
+        dex: "",
+        universeIndex: i,
+        ctxs: native.ctxs,
+        assetName: native.universe[i]?.name,
+        bookCoin: baseName(native.universe[i]?.name),
+      };
+    }
   }
 
   const dexResp = (
@@ -446,7 +447,7 @@ async function resolveMarket(coin) {
         ).data
       );
 
-      i = parsed.universe.findIndex((u) => {
+      const i = parsed.universe.findIndex((u) => {
         const name = String(u?.name || "");
         const qualified = name.includes(":") ? name : `${dex}:${name}`;
         return qualified.split(":")[0].toLowerCase() === dex.toLowerCase() &&
