@@ -205,9 +205,20 @@ export function parseHistoryArgs(argv) {
     if (key === '--coins') result.coins = value.split(',');
     if (key === '--start' || key === '--end') {
       // Require a timezone; locale-dependent date parsing is not reproducible.
-      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{3})?)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) ||
-          !Number.isFinite(Date.parse(value))) throw new TypeError('INVALID_ISO_TIMESTAMP');
-      result[key === '--start' ? 'startTime' : 'endTime'] = Date.parse(value);
+      const parts = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(?::(\d{2})(?:\.(\d{3}))?)?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+      const parsed = Date.parse(value);
+      if (!parts || !Number.isFinite(parsed)) throw new TypeError('INVALID_ISO_TIMESTAMP');
+      // Date.parse normalizes impossible dates (e.g. Feb 30) and 24:00.
+      // Round-trip in the supplied offset, not the host timezone, before any
+      // output directory or exchange request can be created.
+      const zone = parts[5];
+      const offsetMinutes = zone === 'Z' ? 0 : (zone[0] === '+' ? 1 : -1) *
+        (Number(zone.slice(1, 3)) * 60 + Number(zone.slice(4, 6)));
+      const wallTime = `${parts[1]}T${parts[2]}:${parts[3] ?? '00'}.${parts[4] ?? '000'}Z`;
+      if (new Date(parsed + offsetMinutes * 60_000).toISOString() !== wallTime) {
+        throw new TypeError('INVALID_ISO_TIMESTAMP');
+      }
+      result[key === '--start' ? 'startTime' : 'endTime'] = parsed;
     }
   }
   return result;
