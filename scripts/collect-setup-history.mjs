@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Standalone, read-only acquisition. Production request/caching paths are untouched.
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, stat } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -97,6 +98,33 @@ export function inspectHistoryRows(raw, { coin, interval, startTime, endTime }) 
   } };
 }
 
+// Reuse only a strictly validated, completed contiguous prefix of this request.
+// A gap stops reuse; later cached rows cannot hide missing source evidence.
+export function historyReusePrefix(dataset, coin, interval, plan, asOf) {
+  if (dataset === undefined) return [];
+  if (dataset?.schemaVersion !== 1 || dataset.source !== 'hyperliquid' ||
+      dataset.marketType !== 'PERPETUAL' || dataset.endpoint !== HISTORY_ENDPOINT ||
+      !safeTime(dataset.collectedAt) || dataset.collectedAt > asOf ||
+      !safeTime(dataset.requested?.startTime) || !safeTime(dataset.requested?.endTime) ||
+      dataset.requested.startTime >= dataset.requested.endTime ||
+      dataset.requested.endTime > dataset.collectedAt) throw new TypeError('INVALID_REUSE_DATASET');
+  const raw = dataset.coins?.[coin]?.candlesByInterval?.[interval];
+  if (raw == null) return [];
+  const req = plan.body.req;
+  const duration = TIMEFRAMES[interval];
+  const inspected = inspectHistoryRows(raw, { ...req, endTime: req.endTime + 1 });
+  const c = inspected.coverage;
+  if (c.malformedTimestamps || c.identityErrors || c.invalidCloseTimes || c.invalidOhlc ||
+      c.invalidVolume || c.conflictingDuplicates || inspected.rows.some(row =>
+        row.T >= dataset.collectedAt || row.T >= dataset.requested.endTime)) {
+    throw new TypeError('INVALID_REUSE_CANDLES');
+  }
+  const byTime = new Map(inspected.rows.map(row => [row.t, row]));
+  const prefix = [];
+  for (let t = req.startTime; t <= req.endTime && byTime.has(t); t += duration) prefix.push(byTime.get(t));
+  return prefix;
+}
+
 /**
  * One bounded snapshot per coin/interval. The documented last-5000 retention cap
  * cannot be bypassed with pagination. Rate-limiting/retries reuse production's
@@ -119,6 +147,12 @@ export async function collectSetupHistory(options = {}, dependencies = {}) {
   const cadenceMs = Math.max(6500, options.cadenceMs ?? 6500);
   if (!Number.isFinite(cadenceMs)) throw new TypeError('INVALID_CADENCE');
   const startedAt = now();
+  // Preflight every reused frame before any exchange request.
+  const reuse = new Map();
+  for (const coin of coins) for (const interval of Object.keys(TIMEFRAMES)) {
+    const plan = historyRequest(coin, interval, { startTime, endTime });
+    reuse.set(`${coin}/${interval}`, historyReusePrefix(options.reuseDataset, coin, interval, plan, startedAt));
+  }
   const dataset = {
     schemaVersion: 1, source: 'hyperliquid', marketType: 'PERPETUAL', endpoint: HISTORY_ENDPOINT,
     collectedAt: startedAt, requested: { startTime, endTime },
@@ -132,6 +166,11 @@ export async function collectSetupHistory(options = {}, dependencies = {}) {
     },
     coins: {},
   };
+  if (options.reuseDataset) dataset.provenance.reuse = {
+    datasetSha256: createHash('sha256').update(JSON.stringify(options.reuseDataset)).digest('hex'),
+    sourceCollectedAt: options.reuseDataset.collectedAt,
+    policy: 'validated_contiguous_prefix_only',
+  };
   let lastStart = null;
   for (const coin of coins) {
     const record = { candlesByInterval: {}, errors: [], coverage: {} };
@@ -139,25 +178,32 @@ export async function collectSetupHistory(options = {}, dependencies = {}) {
     for (const interval of Object.keys(TIMEFRAMES)) {
       const plan = historyRequest(coin, interval, { startTime, endTime });
       const req = plan.body.req;
+      const cached = reuse.get(`${coin}/${interval}`);
+      const fetchStartTime = req.startTime + cached.length * TIMEFRAMES[interval];
+      const fetchRequired = fetchStartTime <= req.endTime;
+      const fetchBody = { ...plan.body, req: { ...req, startTime: fetchStartTime } };
       record.candlesByInterval[interval] = [];
       const desired = { desiredStartTime: plan.desiredStartTime, desiredBars: plan.desiredBars,
         requestedStartTime: req.startTime, requestedEndTime: req.endTime + 1,
         requestedBars: plan.requestedBars, clippedByDocumentedLimit: plan.clippedByDocumentedLimit };
-      if (lastStart != null) {
+      if (fetchRequired && lastStart != null) {
         const wait = lastStart + cadenceMs - now();
         if (wait > 0) await pause(wait);
       }
-      lastStart = now();
+      if (fetchRequired) lastStart = now();
       try {
-        const response = await request(HISTORY_ENDPOINT, { method: 'POST',
-          headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(plan.body),
-          deadlineMs: now() + 90_000 });
+        const response = fetchRequired ? await request(HISTORY_ENDPOINT, { method: 'POST',
+          headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fetchBody),
+          deadlineMs: now() + 90_000 }) : { data: [], requestedAtMs: null, receivedAtMs: null };
         const rawBytes = JSON.stringify(response.data);
         const sha256 = createHash('sha256').update(rawBytes).digest('hex');
-        const result = inspectHistoryRows(response.data, { ...req, endTime: req.endTime + 1 });
+        if (!Array.isArray(response.data)) throw new TypeError('INVALID_CANDLE_RESPONSE');
+        const result = inspectHistoryRows([...cached, ...response.data], { ...req, endTime: req.endTime + 1 });
         record.candlesByInterval[interval] = result.rows;
         record.coverage[interval] = { ...desired, ...result.coverage,
-          responseSha256: sha256, requestedAtMs: response.requestedAtMs,
+          ...(options.reuseDataset ? { returnedBars: response.data.length, reusedBars: cached.length, fetchRequired,
+            fetchStartTime: fetchRequired ? fetchStartTime : null } : {}),
+          responseSha256: fetchRequired ? sha256 : null, requestedAtMs: response.requestedAtMs,
           receivedAtMs: response.receivedAtMs };
         if (result.coverage.missingBars) record.errors.push({ interval, code: 'MISSING_CANDLES',
           missingBars: result.coverage.missingBars });
@@ -171,7 +217,7 @@ export async function collectSetupHistory(options = {}, dependencies = {}) {
           unavailableStartTime: plan.desiredStartTime, unavailableEndTime: req.startTime });
         if (dependencies.onResponse) {
           try { await dependencies.onResponse({ coin, interval,
-            request: plan.body, ...record.coverage[interval], rawData: response.data }); }
+            request: fetchRequired ? fetchBody : null, ...record.coverage[interval], rawData: response.data }); }
           catch { throw Object.assign(new Error('RAW_PERSISTENCE_FAILED'), { code: 'RAW_PERSISTENCE_FAILED' }); }
         }
       } catch (error) {
@@ -180,8 +226,11 @@ export async function collectSetupHistory(options = {}, dependencies = {}) {
           : ['INVALID_CANDLE_RESPONSE'].includes(error?.message) ? error.message : 'ACQUISITION_FAILED';
         const detail = { interval, code, ...(Number.isInteger(error?.status) ? { httpStatus: error.status } : {}) };
         record.errors.push(detail);
-        record.coverage[interval] = { ...desired, retainedBars: 0, firstOpenTime: null,
-          lastCloseTime: null, status: 'UNKNOWN', failure: code };
+        record.candlesByInterval[interval] = cached;
+        record.coverage[interval] = { ...desired, retainedBars: cached.length,
+          firstOpenTime: cached[0]?.t ?? null, lastCloseTime: cached.at(-1)?.T ?? null,
+          ...(options.reuseDataset ? { reusedBars: cached.length, fetchRequired, fetchStartTime } : {}),
+          status: 'UNKNOWN', failure: code };
       }
       if (dependencies.onProgress) await dependencies.onProgress({ coin, interval,
         ...record.coverage[interval], errors: record.errors.filter(error => error.interval === interval) });
@@ -197,11 +246,12 @@ export function parseHistoryArgs(argv) {
   for (let index = 0; index < argv.length; index += 1) {
     const key = argv[index];
     if (key === '--help') { result.help = true; continue; }
-    if (!['--start', '--end', '--out', '--coins'].includes(key) || index + 1 >= argv.length) {
+    if (!['--start', '--end', '--out', '--coins', '--reuse'].includes(key) || index + 1 >= argv.length) {
       throw new TypeError(`INVALID_ARGUMENT: ${key}`);
     }
     const value = argv[++index];
     if (key === '--out') result.outputDirectory = resolve(value);
+    if (key === '--reuse') result.reusePath = resolve(value);
     if (key === '--coins') result.coins = value.split(',');
     if (key === '--start' || key === '--end') {
       // Require a timezone; locale-dependent date parsing is not reproducible.
@@ -227,10 +277,18 @@ export function parseHistoryArgs(argv) {
 export async function runHistoryCli(argv = process.argv.slice(2)) {
   const options = parseHistoryArgs(argv);
   if (options.help) {
-    console.log('Usage: node scripts/collect-setup-history.mjs [--start ISO] [--end ISO] [--out DIR] [--coins BTC,SUI,SOL,HYPE,NEAR]');
+    console.log('Usage: node scripts/collect-setup-history.mjs [--start ISO] [--end ISO] [--out DIR] [--coins BTC,SUI,SOL,HYPE,NEAR] [--reuse dataset.json[.gz]]');
     return 0;
   }
   const output = options.outputDirectory;
+  if (options.reusePath) {
+    if ((await stat(options.reusePath)).size > 128 * 1024 * 1024) throw new TypeError('REUSE_INPUT_TOO_LARGE');
+    const input = await readFile(options.reusePath);
+    if (input.length > 128 * 1024 * 1024) throw new TypeError('REUSE_INPUT_TOO_LARGE');
+    const bytes = input[0] === 0x1f && input[1] === 0x8b
+      ? gunzipSync(input, { maxOutputLength: 256 * 1024 * 1024 }) : input;
+    options.reuseDataset = JSON.parse(bytes.toString('utf8'));
+  }
   await mkdir(join(output, 'raw'), { recursive: true });
   const dataset = await collectSetupHistory(options, {
     onResponse: async value => writeFile(join(output, 'raw', `${value.coin}-${value.interval}.json`),
