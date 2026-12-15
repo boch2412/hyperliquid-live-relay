@@ -187,10 +187,12 @@ export async function collectSetupHistory(options = {}, dependencies = {}) {
         requestedStartTime: req.startTime, requestedEndTime: req.endTime + 1,
         requestedBars: plan.requestedBars, clippedByDocumentedLimit: plan.clippedByDocumentedLimit };
       if (fetchRequired && lastStart != null) {
-        const wait = lastStart + cadenceMs - now();
-        if (wait > 0) await pause(wait);
+        // A timer may resolve early: check the boundary again before handoff.
+        let wait;
+        while ((wait = lastStart + cadenceMs - now()) > 0) await pause(wait);
       }
       if (fetchRequired) lastStart = now();
+      const snapshotStartedAtMs = fetchRequired ? lastStart : null;
       try {
         const response = fetchRequired ? await request(HISTORY_ENDPOINT, { method: 'POST',
           headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fetchBody),
@@ -200,7 +202,7 @@ export async function collectSetupHistory(options = {}, dependencies = {}) {
         if (!Array.isArray(response.data)) throw new TypeError('INVALID_CANDLE_RESPONSE');
         const result = inspectHistoryRows([...cached, ...response.data], { ...req, endTime: req.endTime + 1 });
         record.candlesByInterval[interval] = result.rows;
-        record.coverage[interval] = { ...desired, ...result.coverage,
+        record.coverage[interval] = { ...desired, ...result.coverage, snapshotStartedAtMs,
           ...(options.reuseDataset ? { returnedBars: response.data.length, reusedBars: cached.length, fetchRequired,
             fetchStartTime: fetchRequired ? fetchStartTime : null } : {}),
           responseSha256: fetchRequired ? sha256 : null, requestedAtMs: response.requestedAtMs,
@@ -227,7 +229,7 @@ export async function collectSetupHistory(options = {}, dependencies = {}) {
         const detail = { interval, code, ...(Number.isInteger(error?.status) ? { httpStatus: error.status } : {}) };
         record.errors.push(detail);
         record.candlesByInterval[interval] = cached;
-        record.coverage[interval] = { ...desired, retainedBars: cached.length,
+        record.coverage[interval] = { ...desired, snapshotStartedAtMs, retainedBars: cached.length,
           firstOpenTime: cached[0]?.t ?? null, lastCloseTime: cached.at(-1)?.T ?? null,
           ...(options.reuseDataset ? { reusedBars: cached.length, fetchRequired, fetchStartTime } : {}),
           status: 'UNKNOWN', failure: code };
