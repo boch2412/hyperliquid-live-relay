@@ -32,6 +32,10 @@ coverageの `reusedBars` は再利用本数、`returnedBars` は今回のレス�
 要求0件のintervalは `responseSha256` / `requestedAtMs` / `receivedAtMs` / rawのrequestをnull、rawDataを空配列として保存する。
 これは空の取引所応答が観測されたという意味ではなく、親への参照が証拠となる。
 
+`snapshotStartedAtMs` はcollectorからtransportへ渡す直前のwall-clock時刻で、取得0件ならnull。
+`requestedAtMs` はtransport側の記録のまま保持する。両者を同一時点とみなさず、物理的な送信時刻や内部retry間隔の保証にも使わない。
+collectorは設定した次回境界を待機後にも再確認し、タイマーが早く復帰しても境界前にhandoffしない。
+
 serial/初回6.5秒以上・API最大2/200ms・429最大4回/Retry-After・deadline90秒を維持する。
 1 coin×intervalあたりの初回snapshot数は最大1件で増やさない。API側の過去5000本制限はそのままで、失われた足を復元しない。
 warmupを含む親JSONの読込・検証・hash・copyにはCPU/メモリが必要。入力は128MiB、gzip展開は256MiBを上限とする。

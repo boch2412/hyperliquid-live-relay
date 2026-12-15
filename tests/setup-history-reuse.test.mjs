@@ -46,6 +46,7 @@ test('complete verified cache makes zero requests and preserves the parent', asy
   for (const interval of Object.keys(TIMEFRAMES)) {
     const c = result.coins.BTC.coverage[interval];
     assert.equal(c.fetchRequired, false);
+    assert.equal(c.snapshotStartedAtMs, null);
     assert.equal(c.responseSha256, null);
     assert.equal(c.requestedAtMs, null);
     assert.equal(c.reusedBars, base.coins.BTC.candlesByInterval[interval].length);
